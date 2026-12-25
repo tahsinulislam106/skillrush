@@ -1,225 +1,620 @@
+
 <!DOCTYPE html>
-<html lang="bn" data-theme="neon">
+<html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SkillRush v2.0 - Ultimate Learning Arena</title>
-  <style>
-    :root[data-theme="neon"] {
-      --bg-main: #060913;
-      --bg-panel: rgba(15, 23, 42, 0.85);
-      --bg-card: rgba(30, 41, 59, 0.65);
-      --accent-primary: #00f2fe;
-      --accent-secondary: #9d4edd;
-      --accent-success: #10b981;
-      --accent-danger: #ef4444;
-      --accent-warning: #f59e0b;
-      --text-main: #f8fafc;
-      --text-sub: #94a3b8;
-      --card-border: rgba(0, 242, 254, 0.2);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#063c30">
+<title>Al-Quran | The Holy Quran</title>
 
-    :root[data-theme="obsidian"] {
-      --bg-main: #000000;
-      --bg-panel: rgba(18, 18, 18, 0.9);
-      --bg-card: rgba(30, 30, 30, 0.8);
-      --accent-primary: #ff0055;
-      --accent-secondary: #7000ff;
-      --accent-success: #00ff66;
-      --accent-danger: #ff3333;
-      --accent-warning: #ffcc00;
-      --text-main: #ffffff;
-      --text-sub: #a0a0a0;
-      --card-border: rgba(255, 0, 85, 0.25);
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
-    body { background-color: var(--bg-main); color: var(--text-main); height: 100vh; display: flex; flex-direction: column; overflow: hidden; transition: all 0.4s ease; }
-
-    /* NAVBAR */
-    .top-nav {
-      height: 70px;
-      background: var(--bg-panel);
-      backdrop-filter: blur(15px);
-      border-bottom: 1px solid var(--card-border);
-      display: flex; align-items: center; justify-content: space-between; padding: 0 30px;
-      z-index: 100;
-    }
-    .brand-title { font-size: 24px; font-weight: 900; letter-spacing: 1px; color: var(--accent-primary); display: flex; align-items: center; gap: 10px; }
-    
-    .stats-bar { display: flex; gap: 20px; align-items: center; }
-    .stat-pill { background: rgba(255,255,255,0.05); padding: 8px 16px; border-radius: 20px; border: 1px solid var(--card-border); display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
-
-    .theme-toggle-btn {
-      padding: 8px 16px; background: var(--accent-secondary); border: none; border-radius: 12px; color: #fff; font-weight: bold; cursor: pointer; transition: 0.3s;
-    }
-    .theme-toggle-btn:hover { opacity: 0.9; transform: scale(1.05); }
-
-    /* MAIN CONTAINER */
-    .main-grid { flex: 1; display: grid; grid-template-columns: 340px 1fr 360px; overflow: hidden; }
-
-    /* LEFT PATH TREE */
-    .path-sidebar { background: var(--bg-panel); border-right: 1px solid var(--card-border); padding: 25px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
-    .track-card { padding: 15px; border-radius: 14px; background: var(--bg-card); border: 1px solid var(--card-border); cursor: pointer; transition: 0.3s; display: flex; gap: 12px; align-items: center; }
-    .track-card.active { border-color: var(--accent-primary); box-shadow: 0 0 15px var(--card-border); }
-
-    .node-path-container { display: flex; flex-direction: column; align-items: center; margin-top: 20px; gap: 35px; position: relative; }
-    .path-line { position: absolute; width: 4px; height: 100%; background: rgba(255,255,255,0.1); top: 0; z-index: 1; }
-    .path-node {
-      width: 70px; height: 70px; border-radius: 50%; background: var(--bg-card); border: 4px solid var(--accent-primary);
-      z-index: 2; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer; transition: 0.3s;
-      box-shadow: 0 0 15px rgba(0,0,0,0.5);
-    }
-    .path-node:hover { transform: scale(1.15); box-shadow: 0 0 25px var(--accent-primary); }
-    .path-node.locked { border-color: #475569; color: #475569; cursor: not-allowed; opacity: 0.6; }
-
-    /* CENTER QUIZ & FEED */
-    .center-workspace { padding: 30px; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 25px; }
-    .quiz-card { width: 100%; max-width: 700px; background: var(--bg-card); border: 1px solid var(--card-border); border-radius: 20px; padding: 25px; position: relative; }
-
-    .timer-bar-bg { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
-    .timer-bar-fill { height: 100%; width: 100%; background: var(--accent-primary); transition: width 1s linear; }
-
-    .option-btn { width: 100%; padding: 16px 20px; margin-top: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--card-border); border-radius: 14px; color: #fff; text-align: left; font-size: 15px; cursor: pointer; transition: 0.3s; }
-    .option-btn:hover { background: rgba(255,255,255,0.1); border-color: var(--accent-primary); transform: translateX(5px); }
-
-    /* RIGHT SIDEBAR - LEADERBOARD & CHAT */
-    .right-sidebar { background: var(--bg-panel); border-left: 1px solid var(--card-border); padding: 25px; display: flex; flex-direction: column; gap: 20px; }
-    .leader-row { display: flex; align-items: center; justify-content: space-between; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 12px; margin-top: 8px; }
-  </style>
+<style>
+:root {
+  --bg:#f4f7f2;
+  --panel:#ffffff;
+  --text:#172b25;
+  --muted:#78867e;
+  --green:#075b45;
+  --green2:#0b8060;
+  --gold:#d6ac57;
+  --border:#e5ebe5;
+  --soft:#eaf3ed;
+  --shadow:0 8px 30px #153d2910;
+}
+body.dark {
+  --bg:#101b18;
+  --panel:#192923;
+  --text:#edf5ef;
+  --muted:#a4b6aa;
+  --green:#62c69b;
+  --green2:#37a77a;
+  --border:#30443a;
+  --soft:#223a30;
+  --shadow:0 8px 30px #0004;
+}
+*{box-sizing:border-box}
+body {
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:'Hind Siliguri',sans-serif;
+  transition:.25s;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+  background:linear-gradient(120deg,#043b30,#087457);
+  color:white;padding:15px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;position:sticky;top:0;z-index:10;
+  box-shadow:0 4px 20px #0002;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:43px;height:43px;border:1px solid #d8bd79;
+  border-radius:13px;display:grid;place-items:center;
+  color:#f1d38c;font-size:25px;
+}
+.brand h1{font-size:23px;margin:0;letter-spacing:.5px}
+.brand small{display:block;color:#c6dfd2;font-size:11px}
+.header-actions{display:flex;gap:8px}
+.header-actions button{
+  border:1px solid #ffffff40;background:#ffffff14;
+  color:white;border-radius:10px;padding:9px 13px;
+}
+.hero{
+  margin:25px auto 20px;width:90%;max-width:1250px;
+  border-radius:22px;padding:35px 25px;text-align:center;
+  color:white;position:relative;overflow:hidden;
+  background:linear-gradient(130deg,#064435,#0b7554);
+}
+.hero:before,.hero:after{
+  content:"۞";position:absolute;color:#ffffff13;
+  font-size:150px;top:-35px;left:4%;
+}
+.hero:after{left:auto;right:4%;top:auto;bottom:-65px}
+.hero h2{font-size:30px;margin:0 0 5px}
+.hero .arabic{font:30px Amiri,serif;color:#f3d58d}
+.hero p{color:#d2e6dc;margin:8px 0 20px}
+.search{
+  display:flex;max-width:520px;margin:auto;
+  background:white;border-radius:12px;padding:5px;
+}
+.search input{
+  flex:1;min-width:0;border:0;outline:0;padding:10px;
+  color:#18352a;background:transparent;
+}
+.search button{
+  background:#0b7052;color:white;border:0;
+  border-radius:9px;padding:9px 18px;
+}
+.container{width:90%;max-width:1250px;margin:25px auto}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  margin-bottom:25px;
+}
+.stat{
+  background:var(--panel);padding:17px;border:1px solid var(--border);
+  border-radius:15px;box-shadow:var(--shadow);text-align:center;
+}
+.stat strong{font-size:23px;color:var(--green);display:block}
+.stat span{font-size:13px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:20px;align-items:start}
+.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;box-shadow:var(--shadow);
+}
+.panel-title{
+  padding:16px 18px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  font-weight:700;
+}
+.tabs{display:flex;gap:7px;padding:13px;flex-wrap:wrap}
+.tab{
+  padding:8px 13px;border:1px solid var(--border);
+  border-radius:9px;background:var(--bg);color:var(--text);
+}
+.tab.active{background:var(--green);color:white;border-color:var(--green)}
+.surah-list{max-height:620px;overflow-y:auto;padding:8px}
+.surah-item{
+  display:flex;align-items:center;gap:12px;padding:12px;
+  border-radius:11px;cursor:pointer;border:1px solid transparent;
+}
+.surah-item:hover,.surah-item.active{background:var(--soft);border-color:var(--border)}
+.number{
+  width:34px;height:34px;display:grid;place-items:center;
+  border:1px solid var(--border);border-radius:10px;
+  color:var(--green);font-size:13px;
+}
+.surah-info{flex:1;min-width:0}
+.surah-info b{display:block;font-size:14px}
+.surah-info small{color:var(--muted);font-size:11px}
+.surah-arabic{font:20px Amiri;color:var(--green)}
+.reader-head{padding:23px;text-align:center;background:var(--soft)}
+.reader-head h2{margin:0;font-size:24px}
+.reader-head .bismillah{font:29px Amiri;margin:14px 0;color:var(--green)}
+.reader-head p{margin:0;color:var(--muted);font-size:13px}
+.reader-tools{
+  display:flex;justify-content:space-between;gap:10px;
+  padding:13px 16px;border-bottom:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.reader-tools select,.reader-tools button{
+  border:1px solid var(--border);border-radius:9px;
+  padding:8px 11px;background:var(--panel);color:var(--text);
+}
+.ayah{
+  padding:22px 23px;border-bottom:1px solid var(--border);
+}
+.ayah:last-child{border-bottom:0}
+.ayah-top{display:flex;align-items:center;justify-content:space-between}
+.ayah-num{
+  background:var(--soft);color:var(--green);
+  border-radius:20px;padding:5px 12px;font-size:12px;
+}
+.ayah-actions{display:flex;gap:7px}
+.ayah-actions button{
+  border:1px solid var(--border);background:var(--panel);
+  color:var(--green);border-radius:8px;padding:6px 10px;
+}
+.arabic-text{
+  font:30px/2.1 Amiri,serif;text-align:right;
+  direction:rtl;margin:18px 0;color:var(--text);
+}
+.translation{
+  font-size:16px;line-height:2;color:var(--text);
+  margin:8px 0;
+}
+.english{font-size:13px;color:var(--muted);line-height:1.8}
+.loading,.empty{
+  text-align:center;padding:45px 15px;color:var(--muted)
+}
+.spinner{
+  width:32px;height:32px;border:3px solid var(--border);
+  border-top-color:var(--green);border-radius:50%;
+  animation:spin .8s linear infinite;margin:0 auto 12px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.footer{
+  text-align:center;padding:30px 15px;color:var(--muted);
+  font-size:12px;margin-top:30px;border-top:1px solid var(--border);
+}
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:#075b45;color:white;padding:11px 20px;
+  border-radius:10px;display:none;z-index:30;
+  box-shadow:var(--shadow);
+}
+.hidden{display:none!important}
+@media(max-width:800px){
+  .layout{grid-template-columns:1fr}
+  .surah-list{max-height:270px}
+  .hero h2{font-size:24px}
+  .stats{gap:8px}
+  .stat{padding:12px 5px}
+  .stat strong{font-size:19px}
+}
+@media(max-width:480px){
+  header{padding:12px 4%}
+  .brand h1{font-size:19px}
+  .header-actions button{padding:8px}
+  .hero{width:92%;padding:27px 13px}
+  .container{width:92%}
+  .arabic-text{font-size:27px}
+  .ayah{padding:17px 14px}
+}
+</style>
 </head>
+
 <body>
-
-  <!-- TOP BAR -->
-  <nav class="top-nav">
-    <div class="brand-title">⚡ SkillRush 2.0</div>
-
-    <div class="stats-bar">
-      <div class="stat-pill" style="color: var(--accent-danger);">❤️ <span id="lifeCount">5</span></div>
-      <div class="stat-pill" style="color: var(--accent-warning);">🔥 <span id="streakCount">3 Days</span></div>
-      <div class="stat-pill" style="color: var(--accent-primary);">⭐ <span id="xpCount">1,850 XP</span></div>
-      <button class="theme-toggle-btn" onclick="toggleTheme()">Theme Switcher</button>
+<header>
+  <div class="brand">
+    <div class="logo">۞</div>
+    <div>
+      <h1>Al-Quran</h1>
+      <small>THE HOLY QURAN • الْقُرْآنُ الْكَرِيمُ</small>
     </div>
-  </nav>
+  </div>
+  <div class="header-actions">
+    <button onclick="showBookmarks()">☆ Saved</button>
+    <button onclick="toggleTheme()" id="themeBtn">☾</button>
+  </div>
+</header>
 
-  <!-- MAIN ENGINE -->
-  <div class="main-grid">
+<section class="hero">
+  <h2>আল-কুরআনুল কারীম</h2>
+  <div class="arabic">الْقُرْآنُ الْكَرِيمُ</div>
+  <p>পড়ুন, বুঝুন এবং জীবনে বাস্তবায়ন করুন</p>
+  <div class="search">
+    <input id="searchInput" placeholder="সূরা বা আয়াত খুঁজুন..." onkeydown="if(event.key==='Enter')searchQuran()">
+    <button onclick="searchQuran()">Search</button>
+  </div>
+</section>
 
-    <!-- LEFT TRACK & PATH TREE -->
-    <aside class="path-sidebar">
-      <h3>Select Course</h3>
-      <div class="track-card active" onclick="setTrack('english')">
-        <div><strong>English Mastery</strong><br><small style="color: var(--text-sub);">Advanced Grammar & Vocabulary</small></div>
-      </div>
-      <div class="track-card" onclick="setTrack('arabic')">
-        <div><strong>Arabic Standard</strong><br><small style="color: var(--text-sub);">Conversational Arabic</small></div>
-      </div>
-      <div class="track-card" onclick="setTrack('webdev')">
-        <div><strong>Fullstack Web Dev</strong><br><small style="color: var(--text-sub);">HTML, CSS, Modern JS</small></div>
-      </div>
-
-      <h3 style="margin-top: 15px;">Learning Path</h3>
-      <div class="node-path-container">
-        <div class="path-line"></div>
-        <div class="path-node" onclick="selectNode(0)">N-1</div>
-        <div class="path-node" onclick="selectNode(1)">N-2</div>
-        <div class="path-node locked">N-3</div>
-      </div>
-    </aside>
-
-    <!-- CENTER QUIZ ARENA -->
-    <main class="center-workspace">
-      <div class="quiz-card">
-        <div class="timer-bar-bg"><div class="timer-bar-fill" id="timerBar"></div></div>
-        
-        <h4 style="color: var(--accent-primary);" id="quizStageText">Stage 1: Fundamentals</h4>
-        <h2 style="margin: 15px 0;" id="quizQuestionText">Question Loading...</h2>
-
-        <div id="quizOptionsBox"></div>
-      </div>
-    </main>
-
-    <!-- RIGHT LEADERBOARD -->
-    <aside class="right-sidebar">
-      <h3>Global Leaderboard</h3>
-      <div class="leader-row">
-        <span>🥇 1. Cyber_Knight</span>
-        <strong style="color: var(--accent-primary);">4,500 XP</strong>
-      </div>
-      <div class="leader-row">
-        <span>🥈 2. You (Learner)</span>
-        <strong style="color: var(--accent-warning);" id="userXpSide">1,850 XP</strong>
-      </div>
-      <div class="leader-row">
-        <span>🥉 3. Code_Master</span>
-        <strong style="color: var(--text-sub);">1,200 XP</strong>
-      </div>
-    </aside>
-
+<main class="container">
+  <div class="stats">
+    <div class="stat"><strong>১১৪</strong><span>সূরা</span></div>
+    <div class="stat"><strong>৩০</strong><span>পারা / জুয</span></div>
+    <div class="stat"><strong>৬২৩৬</strong><span>আয়াত (প্রচলিত গণনা)</span></div>
   </div>
 
-  <script>
-    let currentXp = 1850;
-    let lives = 5;
-    let timerVal = 30;
-    let timerInterval;
+  <div class="layout">
+    <aside class="panel">
+      <div class="panel-title">📖 কুরআন সূচি</div>
+      <div class="tabs">
+        <button class="tab active" id="surahTab" onclick="switchList('surah')">সূরা</button>
+        <button class="tab" id="juzTab" onclick="switchList('juz')">পারা</button>
+      </div>
+      <div class="surah-list" id="surahList">
+        <div class="loading"><div class="spinner"></div>সূরা লোড হচ্ছে...</div>
+      </div>
+    </aside>
 
-    function toggleTheme() {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      document.documentElement.setAttribute('data-theme', currentTheme === 'neon' ? 'obsidian' : 'neon');
-    }
+    <section class="panel" id="reader">
+      <div class="reader-head">
+        <h2 id="currentTitle">আল-কুরআন</h2>
+        <div class="bismillah" id="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <p id="currentInfo">পড়ার জন্য একটি সূরা নির্বাচন করুন</p>
+      </div>
+      <div class="reader-tools">
+        <select id="translationMode" onchange="changeTranslation()">
+          <option value="bn">বাংলা অনুবাদ</option>
+          <option value="en">English Translation</option>
+          <option value="both">বাংলা + English</option>
+          <option value="none">অনুবাদ বন্ধ</option>
+        </select>
+        <button onclick="playAll()" id="playAllBtn">▶ পুরো সূরা শুনুন</button>
+      </div>
+      <div id="ayahContainer">
+        <div class="empty">
+          <div style="font-size:40px">۞</div>
+          <h3>আপনার কুরআন পাঠ শুরু করুন</h3>
+          <p>বাম পাশ থেকে একটি সূরা নির্বাচন করুন।</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
 
-    function startTimer() {
-      clearInterval(timerInterval);
-      timerVal = 30;
-      const bar = document.getElementById('timerBar');
-      bar.style.width = '100%';
+<footer class="footer">
+  <div style="font:25px Amiri;color:var(--green)">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div>
+  <p>Al-Quran • Read • Understand • Reflect</p>
+  <p>কুরআনের আরবি ও অনুবাদ অনলাইন Quran API থেকে লোড হয়।</p>
+</footer>
 
-      timerInterval = setInterval(() => {
-        timerVal--;
-        bar.style.width = (timerVal / 30 * 100) + '%';
-        if (timerVal <= 0) {
-          clearInterval(timerInterval);
-          alert("Time's Up! Moving to next stage.");
-        }
-      }, 1000);
-    }
+<audio id="audioPlayer"></audio>
+<div class="toast" id="toast"></div>
 
-    const quizData = [
-      { q: "What is the primary function of JavaScript?", opts: ["Styling Web Pages", "Adding Interactivity", "Managing Databases"], ans: 1 },
-      { q: "Which CSS property changes text color?", opts: ["color", "font-style", "background"], ans: 0 }
-    ];
+<script>
+const API = 'https://api.alquran.cloud/v1';
+let surahs = [];
+let currentSurah = null;
+let ayahs = [];
+let audioAyahs = [];
+let listMode = 'surah';
+let playingIndex = -1;
+let bookmarks = JSON.parse(localStorage.getItem('quranBookmarks') || '[]');
+let bookmarkMode = false;
 
-    function loadQuiz(index) {
-      const item = quizData[index];
-      document.getElementById('quizQuestionText').innerText = item.q;
-      const box = document.getElementById('quizOptionsBox');
-      box.innerHTML = '';
+const $ = id => document.getElementById(id);
 
-      item.opts.forEach((opt, i) => {
-        const btn = document.createElement('button');
-        btn.className = 'option-btn';
-        btn.innerText = opt;
-        btn.onclick = () => handleAnswer(i === item.ans);
-        box.appendChild(btn);
-      });
-      startTimer();
-    }
+async function api(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('Network error');
+  const json = await response.json();
+  if (json.code !== 200) throw new Error(json.status || 'API error');
+  return json.data;
+}
 
-    function handleAnswer(isCorrect) {
-      if (isCorrect) {
-        currentXp += 100;
-        alert("🎉 Correct Answer! +100 XP");
-      } else {
-        lives--;
-        alert("❌ Wrong Answer! Hearts decreased.");
-      }
-      document.getElementById('xpCount').innerText = currentXp + " XP";
-      document.getElementById('userXpSide').innerText = currentXp + " XP";
-      document.getElementById('lifeCount').innerText = lives;
-    }
+function toast(message) {
+  const el = $('toast');
+  el.textContent = message;
+  el.style.display = 'block';
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => el.style.display='none',2400);
+}
 
-    loadQuiz(0);
-  </script>
+async function init() {
+  try {
+    surahs = await api(API + '/surah');
+    renderSurahList();
+    loadSurah(1);
+  } catch(e) {
+    $('surahList').innerHTML =
+      '<div class="empty">ইন্টারনেট সংযোগ পরীক্ষা করে Refresh করুন।</div>';
+  }
+}
+
+function renderSurahList() {
+  const list = $('surahList');
+  bookmarkMode = false;
+  if(listMode === 'surah') {
+    list.innerHTML = surahs.map(s => `
+      <div class="surah-item ${currentSurah?.number===s.number?'active':''}"
+        onclick="loadSurah(${s.number})">
+        <div class="number">${s.number}</div>
+        <div class="surah-info">
+          <b>${escapeHTML(s.englishName)}</b>
+          <small>${escapeHTML(s.englishNameTranslation)} • ${s.numberOfAyahs} আয়াত</small>
+        </div>
+        <div class="surah-arabic">${escapeHTML(s.name)}</div>
+      </div>`).join('');
+  } else {
+    list.innerHTML = Array.from({length:30},(_,i)=>`
+      <div class="surah-item" onclick="loadJuz(${i+1})">
+        <div class="number">${i+1}</div>
+        <div class="surah-info">
+          <b>পারা ${i+1}</b>
+          <small>জুয ${i+1}</small>
+        </div>
+        <div class="surah-arabic">الجزء ${i+1}</div>
+      </div>`).join('');
+  }
+}
+
+function switchList(mode) {
+  listMode = mode;
+  $('surahTab').classList.toggle('active',mode==='surah');
+  $('juzTab').classList.toggle('active',mode==='juz');
+  renderSurahList();
+}
+
+async function loadSurah(number) {
+  bookmarkMode = false;
+  $('surahList').querySelectorAll('.surah-item').forEach(el=>el.classList.remove('active'));
+  $('ayahContainer').innerHTML='<div class="loading"><div class="spinner"></div>আয়াত লোড হচ্ছে...</div>';
+  $('currentTitle').textContent='লোড হচ্ছে...';
+  $('bismillah').classList.remove('hidden');
+
+  try {
+    const data = await api(`${API}/surah/${number}/editions/quran-uthmani,bn.bengali,en.sahih`);
+    currentSurah = surahs[number-1];
+    const arabic = data[0].ayahs;
+    const bengali = data[1].ayahs;
+    const english = data[2].ayahs;
+
+    ayahs = arabic.map((a,i)=>({
+      number:a.number,
+      numberInSurah:a.numberInSurah,
+      juz:a.juz,
+      arabic:a.text,
+      bn:bengali[i]?.text || '',
+      en:english[i]?.text || ''
+    }));
+
+    try {
+      const audio = await api(`${API}/surah/${number}/ar.alafasy`);
+      audioAyahs = audio.ayahs || [];
+    } catch(e) { audioAyahs=[]; }
+
+    $('currentTitle').textContent=currentSurah.name+' | '+currentSurah.englishName;
+    $('currentInfo').textContent=
+      `${currentSurah.englishNameTranslation} • ${currentSurah.revelationType==='Meccan'?'মক্কী':'মাদানী'} • ${currentSurah.numberOfAyahs} আয়াত`;
+    $('bismillah').classList.toggle('hidden',number===1 || number===9);
+
+    renderAyahs();
+    renderSurahList();
+    $('reader').scrollIntoView({behavior:'smooth',block:'start'});
+  } catch(e) {
+    $('ayahContainer').innerHTML='<div class="empty">আয়াত লোড করা যায়নি। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।</div>';
+  }
+}
+
+async function loadJuz(number) {
+  bookmarkMode = false;
+  $('ayahContainer').innerHTML='<div class="loading"><div class="spinner"></div>পারা লোড হচ্ছে...</div>';
+  $('currentTitle').textContent='পারা '+number;
+  $('currentInfo').textContent='জুয '+number;
+
+  try {
+    const results = await Promise.all([
+      api(`${API}/juz/${number}/quran-uthmani`),
+      api(`${API}/juz/${number}/bn.bengali`),
+      api(`${API}/juz/${number}/en.sahih`)
+    ]);
+    ayahs = results[0].ayahs.map((a,i)=>({
+      number:a.number,
+      numberInSurah:a.numberInSurah,
+      juz:a.juz,
+      surahName:a.surah?.englishName || '',
+      arabic:a.text,
+      bn:results[1].ayahs[i]?.text || '',
+      en:results[2].ayahs[i]?.text || ''
+    }));
+    currentSurah=null;
+    try {
+      audioAyahs=[];
+    } catch(e){}
+    $('bismillah').classList.add('hidden');
+    renderAyahs();
+    $('reader').scrollIntoView({behavior:'smooth',block:'start'});
+  } catch(e) {
+    $('ayahContainer').innerHTML='<div class="empty">পারা লোড করা যায়নি। আবার চেষ্টা করুন।</div>';
+  }
+}
+
+function escapeHTML(str='') {
+  return String(str).replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function renderAyahs() {
+  const mode=$('translationMode').value;
+  if(!ayahs.length) {
+    $('ayahContainer').innerHTML='<div class="empty">কোনো আয়াত পাওয়া যায়নি।</div>';
+    return;
+  }
+
+  $('ayahContainer').innerHTML=ayahs.map((a,i)=>{
+    const saved=bookmarks.some(b=>b.number===a.number);
+    const title=a.surahName ? `<small>${escapeHTML(a.surahName)}</small>` : '';
+    return `
+      <article class="ayah" id="ayah-${a.number}">
+        <div class="ayah-top">
+          <span class="ayah-num">${title} আয়াত ${a.numberInSurah}</span>
+          <div class="ayah-actions">
+            <button onclick="playAyah(${i})" title="শুনুন">▶</button>
+            <button onclick="bookmarkAyah(${i})" title="বুকমার্ক">${saved?'★':'☆'}</button>
+            <button onclick="shareAyah(${i})" title="Share">↗</button>
+          </div>
+        </div>
+        <div class="arabic-text">${escapeHTML(a.arabic)}</div>
+        ${mode==='bn'||mode==='both'?`<p class="translation">${escapeHTML(a.bn)}</p>`:''}
+        ${mode==='en'||mode==='both'?`<p class="english">${escapeHTML(a.en)}</p>`:''}
+      </article>`;
+  }).join('');
+}
+
+function changeTranslation() {
+  renderAyahs();
+}
+
+function bookmarkAyah(i) {
+  const a=ayahs[i];
+  const index=bookmarks.findIndex(b=>b.number===a.number);
+  if(index>=0) {
+    bookmarks.splice(index,1);
+    toast('বুকমার্ক সরানো হয়েছে');
+  } else {
+    bookmarks.push({
+      number:a.number,
+      numberInSurah:a.numberInSurah,
+      surah:currentSurah?.englishName || a.surahName || 'Quran',
+      arabic:a.arabic
+    });
+    toast('বুকমার্ক সংরক্ষণ করা হয়েছে');
+  }
+  localStorage.setItem('quranBookmarks',JSON.stringify(bookmarks));
+  renderAyahs();
+}
+
+function showBookmarks() {
+  bookmarkMode=true;
+  $('currentTitle').textContent='আপনার বুকমার্ক';
+  $('currentInfo').textContent=bookmarks.length+' টি সংরক্ষিত আয়াত';
+  $('bismillah').classList.add('hidden');
+  if(!bookmarks.length) {
+    $('ayahContainer').innerHTML='<div class="empty">এখনো কোনো আয়াত সংরক্ষণ করেননি।</div>';
+    return;
+  }
+  $('ayahContainer').innerHTML=bookmarks.map(a=>`
+    <article class="ayah">
+      <div class="ayah-top">
+        <span class="ayah-num">${escapeHTML(a.surah)} • আয়াত ${a.numberInSurah}</span>
+        <button class="tab" onclick="removeBookmark(${a.number})">সরান</button>
+      </div>
+      <div class="arabic-text">${escapeHTML(a.arabic)}</div>
+      <button class="tab" onclick="openBookmarked(${a.number})">সূরায় ফিরে যান</button>
+    </article>`).join('');
+}
+
+function removeBookmark(number) {
+  bookmarks=bookmarks.filter(b=>b.number!==number);
+  localStorage.setItem('quranBookmarks',JSON.stringify(bookmarks));
+  showBookmarks();
+}
+
+function openBookmarked(number) {
+  const b=bookmarks.find(x=>x.number===number);
+  if(!b)return;
+  const s=surahs.find(x=>x.englishName===b.surah);
+  if(s) {
+    loadSurah(s.number).then(()=>{
+      setTimeout(()=>{
+        const a=ayahs.find(x=>x.number===number);
+        if(a)$('ayah-'+number)?.scrollIntoView({behavior:'smooth'});
+      },300);
+    });
+  }
+}
+
+function playAyah(index) {
+  const a=ayahs[index];
+  const audio=audioAyahs.find(x=>x.number===a.number);
+  if(!audio?.audio) {
+    toast('এই আয়াতের অডিও পাওয়া যায়নি');
+    return;
+  }
+  const player=$('audioPlayer');
+  player.src=audio.audio;
+  player.play().catch(()=>toast('অডিও চালানো যায়নি'));
+  playingIndex=index;
+}
+
+function playAll() {
+  if(!audioAyahs.length) {
+    toast('আগে একটি সূরা নির্বাচন করুন');
+    return;
+  }
+  playAyah(0);
+  const player=$('audioPlayer');
+  player.onended=()=>{
+    if(playingIndex+1<audioAyahs.length) playAyah(playingIndex+1);
+    else toast('সূরা তিলাওয়াত শেষ');
+  };
+}
+
+async function searchQuran() {
+  const q=$('searchInput').value.trim().toLowerCase();
+  if(!q)return;
+  const s=surahs.find(x=>
+    x.englishName.toLowerCase().includes(q) ||
+    x.englishNameTranslation.toLowerCase().includes(q) ||
+    x.name.includes(q) ||
+    String(x.number)===q
+  );
+  if(s) {
+    switchList('surah');
+    loadSurah(s.number);
+    return;
+  }
+
+  if(currentSurah && ayahs.length) {
+    const found=ayahs.filter(a=>
+      a.bn.toLowerCase().includes(q) ||
+      a.en.toLowerCase().includes(q) ||
+      a.arabic.includes(q)
+    );
+    if(found.length) {
+      $('ayahContainer').innerHTML=found.map(a=>`
+        <article class="ayah">
+          <span class="ayah-num">আয়াত ${a.numberInSurah}</span>
+          <div class="arabic-text">${escapeHTML(a.arabic)}</div>
+          <p class="translation">${escapeHTML(a.bn)}</p>
+        </article>`).join('');
+      $('currentTitle').textContent='সার্চ ফলাফল';
+    } else toast('বর্তমান সূরায় কোনো ফল পাওয়া যায়নি');
+  } else {
+    toast('সূরা খুঁজে পাওয়া যায়নি। আগে একটি সূরা খুলে আয়াত সার্চ করুন।');
+  }
+}
+
+function shareAyah(i) {
+  const a=ayahs[i];
+  const text=`${a.arabic}\n\n${a.bn}\n\nAl-Quran`;
+  if(navigator.share) {
+    navigator.share({title:'Quran Ayah',text}).catch(()=>{});
+  } else {
+    navigator.clipboard?.writeText(text)
+      .then(()=>toast('আয়াত কপি হয়েছে'))
+      .catch(()=>toast('কপি করা যায়নি'));
+  }
+}
+
+function toggleTheme() {
+  document.body.classList.toggle('dark');
+  const dark=document.body.classList.contains('dark');
+  localStorage.setItem('quranTheme',dark?'dark':'light');
+  $('themeBtn').textContent=dark?'☀':'☾';
+}
+
+if(localStorage.getItem('quranTheme')==='dark') {
+  document.body.classList.add('dark');
+  $('themeBtn').textContent='☀';
+}
+
+init();
+</script>
 </body>
 </html>
