@@ -5,647 +5,402 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#073c30">
-<title>Al-Quran — Read & Understand</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<title>Al-Quran | Madani Mushaf</title>
 <style>
 :root{
---bg:#f3f6f1;--panel:#fff;--text:#20352b;
---muted:#78877d;--green:#075b43;--gold:#c8a45c;
---line:#e3eae2;--soft:#eaf3ed;--shadow:0 5px 22px #123c2510
+--bg:#f2f5f0;--panel:#fff;--text:#19372a;
+--green:#075b43;--gold:#c8a45c;--muted:#78877e;
+--line:#e2e9e1;--soft:#eaf2eb
 }
 body.dark{
---bg:#101b17;--panel:#1b2a23;--text:#edf5ef;
---muted:#a2b4a8;--green:#67c69b;--gold:#d9b66d;
---line:#34473b;--soft:#263b30;--shadow:0 5px 22px #0003
+--bg:#101b17;--panel:#1c2b23;--text:#edf5ef;
+--green:#64c69a;--gold:#d9b66c;--muted:#a5b5aa;
+--line:#34473b;--soft:#263b30
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);
-font-family:'Hind Siliguri',sans-serif}
+font-family:Arial,'Noto Sans Bengali',sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
 header{
-height:68px;background:#073c30;color:white;
+height:66px;background:#073c30;color:white;
 display:flex;align-items:center;justify-content:space-between;
-padding:0 22px;position:sticky;top:0;z-index:20;
-box-shadow:0 3px 15px #0002
+padding:0 20px;position:sticky;top:0;z-index:10
 }
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:40px;height:40px;border:1px solid var(--gold);
+.logo{width:40px;height:40px;border:1px solid #d7b968;
 border-radius:12px;display:grid;place-items:center;
-font-size:24px;color:#e5c477}
-.brand h1{font-size:21px;margin:0}
-.brand small{font-size:10px;color:#c8dfd1}
-.head-actions{display:flex;gap:8px}
+font-size:24px;color:#e4c678}
+.brand h1{margin:0;font-size:21px}
+.brand small{font-size:10px;color:#c7dfd1}
+.head-actions{display:flex;gap:7px}
 .head-actions button{
-background:#ffffff18;border:1px solid #ffffff40;
-color:white;border-radius:9px;padding:8px 12px
+padding:9px 12px;border:1px solid #ffffff50;
+border-radius:8px;background:#ffffff15;color:white
 }
 .hero{
-background:linear-gradient(120deg,#063c30,#0c7653);
-color:white;text-align:center;padding:22px 12px
+text-align:center;padding:20px 10px;
+background:linear-gradient(120deg,#063b2e,#0c7553);
+color:white
 }
 .hero h2{margin:0;font-size:25px}
-.hero p{margin:5px;color:#d1e4d8;font-size:13px}
-.search{display:flex;max-width:430px;margin:13px auto 0;
-background:white;border-radius:9px;padding:4px}
-.search input{flex:1;min-width:0;border:0;outline:0;
-padding:8px;color:#17352a}
-.search button{background:#087452;color:white;border:0;
-border-radius:7px;padding:8px 15px}
+.hero p{margin:7px 0 0;color:#d4e8dc;font-size:13px}
 .app{
-max-width:1500px;margin:auto;padding:17px;
-display:grid;grid-template-columns:245px minmax(0,1fr) 310px;
-gap:15px;align-items:start
+max-width:1500px;margin:auto;padding:16px;
+display:grid;grid-template-columns:235px minmax(0,1fr);
+gap:16px;align-items:start
 }
 .panel{
 background:var(--panel);border:1px solid var(--line);
-border-radius:14px;box-shadow:var(--shadow);overflow:hidden
+border-radius:13px;overflow:hidden
 }
-.side{position:sticky;top:83px}
-.panel-title{padding:15px;border-bottom:1px solid var(--line);
-font-weight:700;display:flex;justify-content:space-between}
-.nav-tabs{display:grid;grid-template-columns:repeat(3,1fr);
+.sidebar{position:sticky;top:82px}
+.panel-title{
+padding:15px;border-bottom:1px solid var(--line);
+font-weight:bold
+}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);
 gap:5px;padding:10px}
-.nav-tabs button,.tool-btn{
-background:var(--bg);color:var(--text);
-border:1px solid var(--line);border-radius:8px;padding:8px 3px
-}
-.nav-tabs button.active{background:var(--green);color:white}
-.nav-search{padding:0 10px 10px}
-.nav-search input{
-width:100%;padding:9px;border:1px solid var(--line);
+.tabs button,.control button,.control select{
+padding:9px 8px;border:1px solid var(--line);
 border-radius:8px;background:var(--bg);color:var(--text)
 }
-.nav-list{max-height:calc(100vh - 270px);overflow:auto;padding:6px}
+.tabs button.active,.primary{
+background:var(--green)!important;color:white!important;
+border-color:var(--green)!important
+}
+.search{padding:0 10px 10px}
+.search input{
+width:100%;padding:10px;border:1px solid var(--line);
+border-radius:8px;background:var(--bg);color:var(--text)
+}
+.nav-list{max-height:65vh;overflow:auto;padding:6px}
 .nav-item{
-padding:10px;border-radius:9px;display:flex;gap:10px;
-align-items:center;cursor:pointer;border:1px solid transparent
+padding:10px;border-radius:8px;display:flex;
+align-items:center;gap:10px;cursor:pointer;
+border:1px solid transparent
 }
 .nav-item:hover,.nav-item.active{
 background:var(--soft);border-color:var(--line)
 }
-.nav-num{width:31px;height:31px;border:1px solid var(--line);
-border-radius:9px;display:grid;place-items:center;
-font-size:12px;color:var(--green);flex-shrink:0}
-.nav-info{flex:1;min-width:0}
-.nav-info b{font-size:13px;display:block}
+.num{
+width:31px;height:31px;display:grid;place-items:center;
+border:1px solid var(--line);border-radius:9px;
+color:var(--green);font-size:12px;flex-shrink:0
+}
+.nav-info{flex:1}
+.nav-info b{display:block;font-size:13px}
 .nav-info small{font-size:10px;color:var(--muted)}
-.nav-ar{font:19px Amiri;color:var(--green)}
-.reader-head{text-align:center;padding:20px;
-background:var(--soft);border-bottom:1px solid var(--line)}
-.reader-head h2{margin:0;font-size:23px}
-.reader-head p{margin:4px;color:var(--muted);font-size:12px}
-.bismillah{font:28px Amiri;color:var(--green);margin:12px}
-.controls{
-display:flex;align-items:center;justify-content:space-between;
-flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid var(--line)
+.reader-head{
+text-align:center;padding:16px;background:var(--soft);
+border-bottom:1px solid var(--line)
 }
-.controls button,.controls select{
-background:var(--panel);color:var(--text);
-border:1px solid var(--line);border-radius:8px;padding:8px 10px
+.reader-head h2{font-size:21px;margin:0}
+.reader-head p{font-size:12px;color:var(--muted);margin:5px}
+.control{
+display:flex;justify-content:center;align-items:center;
+flex-wrap:wrap;gap:8px;padding:12px;
+border-bottom:1px solid var(--line)
 }
-.page-label{font-weight:700;color:var(--green)}
-.ayah{padding:20px 22px;border-bottom:1px solid var(--line)}
-.ayah:last-child{border:0}
-.ayah-top{display:flex;justify-content:space-between;align-items:center}
-.ayah-number{background:var(--soft);color:var(--green);
-padding:5px 11px;border-radius:20px;font-size:12px}
-.actions{display:flex;gap:6px}
-.actions button{
-background:var(--panel);border:1px solid var(--line);
-color:var(--green);padding:6px 9px;border-radius:8px
+.page-number{font-weight:bold;color:var(--green)}
+.image-area{
+background:#e8e2d4;padding:20px;
+display:flex;justify-content:center;align-items:flex-start;
+min-height:500px
 }
-.arabic{
-font:32px/2.1 Amiri,serif;direction:rtl;text-align:right;
-margin:17px 0;color:var(--text)
+body.dark .image-area{background:#29342c}
+.mushaf-image{
+display:block;width:100%;max-width:760px;height:auto;
+object-fit:contain;background:#fff;
+box-shadow:0 5px 24px #0003;
+border-radius:2px
 }
-.bn{font-size:15px;line-height:2;margin:10px 0}
-.en{font-size:13px;line-height:1.9;color:var(--muted)}
-.tafsir-box{
-display:none;background:var(--soft);
-border:1px solid var(--line);border-radius:10px;
-padding:13px;margin-top:15px
-}
-.tafsir-box.open{display:block}
-.tafsir-box select{
-width:100%;padding:9px;border:1px solid var(--line);
-background:var(--panel);color:var(--text);border-radius:8px
-}
-.tafsir-content{font-size:14px;line-height:1.9;
-white-space:pre-wrap;margin-top:12px;overflow-wrap:anywhere}
-.right-section{padding:15px;border-bottom:1px solid var(--line)}
-.right-section h3{font-size:15px;margin:0 0 12px}
-.right-section p{font-size:12px;color:var(--muted)}
-.right-section select{
-width:100%;padding:10px;border:1px solid var(--line);
-background:var(--panel);color:var(--text);border-radius:8px
-}
-.right-links button{
-width:100%;text-align:left;padding:10px;margin:3px 0;
-background:var(--bg);color:var(--text);
-border:1px solid var(--line);border-radius:8px
-}
-.progress{height:7px;background:var(--line);
-border-radius:10px;overflow:hidden}
-.progress div{height:100%;background:var(--green);width:0}
-.loading,.empty{text-align:center;padding:35px;color:var(--muted)}
-.spinner{width:27px;height:27px;border:3px solid var(--line);
+.loading{text-align:center;padding:60px 10px;color:var(--muted)}
+.spinner{
+width:30px;height:30px;border:3px solid var(--line);
 border-top-color:var(--green);border-radius:50%;
-animation:spin .8s linear infinite;margin:auto auto 12px}
+animation:spin .8s linear infinite;margin:0 auto 12px
+}
 @keyframes spin{to{transform:rotate(360deg)}}
+.tafsir-panel{padding:20px}
+.tafsir-panel h3{color:var(--green)}
+.tafsir-panel select,.tafsir-panel input{
+width:100%;padding:11px;border:1px solid var(--line);
+border-radius:8px;background:var(--bg);color:var(--text);
+margin:5px 0 12px
+}
+.tafsir-panel a{
+display:block;padding:12px;background:var(--soft);
+color:var(--green);border-radius:8px;margin:10px 0;
+text-decoration:none
+}
+.footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 .toast{
 position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
 background:#075b43;color:white;padding:12px 20px;
-border-radius:9px;display:none;z-index:50
+border-radius:9px;display:none;z-index:30
 }
-footer{text-align:center;padding:25px;color:var(--muted);
-font-size:12px}
-.mobile-menu{display:none}
-@media(max-width:1050px){
-.app{grid-template-columns:220px minmax(0,1fr)}
-.right-side{grid-column:1/-1;position:static}
-.right-grid{display:grid;grid-template-columns:1fr 1fr}
-}
-@media(max-width:700px){
-header{padding:0 12px}
+@media(max-width:760px){
+header{padding:0 10px}
 .brand h1{font-size:18px}
-.app{display:flex;flex-direction:column;padding:10px}
-.side,.main,.right-side{width:100%;position:static}
-.side{order:1}
-.main{order:2}
-.right-side{order:3}
-.nav-list{max-height:260px}
-.right-grid{display:block}
-.arabic{font-size:29px}
-.ayah{padding:16px 13px}
-.controls{justify-content:center}
+.head-actions button{padding:8px}
+.app{display:flex;flex-direction:column;padding:9px}
+.sidebar,.main{width:100%;position:static}
+.nav-list{max-height:230px}
+.image-area{padding:5px;min-height:250px}
+.mushaf-image{width:100%}
+.control{gap:5px}
+.control button{padding:8px 7px}
 }
 </style>
 </head>
-
 <body>
+
 <header>
 <div class="brand">
 <div class="logo">۞</div>
-<div><h1>Al-Quran</h1><small>READ • LISTEN • UNDERSTAND</small></div>
+<div>
+<h1>Al-Quran</h1>
+<small>THE HOLY QURAN • MADANI MUSHAF</small>
+</div>
 </div>
 <div class="head-actions">
 <button onclick="toggleTheme()">☾ Theme</button>
-<button onclick="showBookmarks()">☆ Saved</button>
 </div>
 </header>
 
 <section class="hero">
 <h2>الْقُرْآنُ الْكَرِيمُ</h2>
-<p>পবিত্র কুরআন পড়ুন, বুঝুন এবং শিখুন</p>
-<div class="search">
-<input id="searchInput" placeholder="সূরা বা আয়াত খুঁজুন">
-<button onclick="searchQuran()">Search</button>
-</div>
+<p>পবিত্র কুরআন • সম্পূর্ণ মুসহাফ পৃষ্ঠা</p>
 </section>
 
 <div class="app">
 
-<!-- LEFT SIDEBAR -->
-<aside class="panel side">
+<aside class="panel sidebar">
 <div class="panel-title">📖 Quran Navigation</div>
-<div class="nav-tabs">
-<button id="tabPage" class="active" onclick="switchNav('page')">Page</button>
-<button id="tabSurah" onclick="switchNav('surah')">Surah</button>
-<button id="tabJuz" onclick="switchNav('juz')">Juz</button>
+<div class="tabs">
+<button class="active" id="pageTab" onclick="switchTab('page')">Page</button>
+<button id="surahTab" onclick="switchTab('surah')">Surah</button>
+<button id="juzTab" onclick="switchTab('juz')">Juz</button>
 </div>
-<div class="nav-search">
-<input id="navSearch" placeholder="Search..." oninput="filterNavigation()">
+<div class="search">
+<input id="navSearch" placeholder="পৃষ্ঠা / সূরা খুঁজুন"
+oninput="filterList()">
 </div>
 <div class="nav-list" id="navList"></div>
 </aside>
 
-<!-- MAIN QURAN READER -->
 <main class="panel main">
+
 <div class="reader-head">
-<h2 id="readerTitle">Al-Quran</h2>
-<p id="readerSubtitle">মদিনা মুসহাফ • ৬০৪ পৃষ্ঠা</p>
-<div class="bismillah" id="bismillah">
-بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-</div>
+<h2 id="readerTitle">মদিনা মুসহাফ</h2>
+<p id="readerSubtitle">সম্পূর্ণ পৃষ্ঠার আসল ছবি</p>
 </div>
 
-<div class="controls">
+<div class="control">
 <button onclick="changePage(-1)">← Previous</button>
-<span class="page-label" id="pageLabel">Page 1 / 604</span>
+<span class="page-number" id="pageLabel">Page 1 / 604</span>
 <button onclick="changePage(1)">Next →</button>
 </div>
 
-<div class="controls">
-<select id="translationSelect" onchange="renderPage()">
-<option value="both">বাংলা + English</option>
-<option value="bn">বাংলা অনুবাদ</option>
-<option value="en">English</option>
-<option value="none">Arabic only</option>
-</select>
-<button onclick="playPage()">▶ Play page</button>
+<div class="control">
+<input id="pageInput" type="number" min="1" max="604"
+value="1" style="width:90px;padding:9px;border:1px solid var(--line);
+border-radius:8px;background:var(--bg);color:var(--text)">
+<button class="primary" onclick="goInputPage()">Go to Page</button>
+<button onclick="zoomImage(1)">＋ Zoom</button>
+<button onclick="zoomImage(-1)">－ Zoom</button>
+<button onclick="resetZoom()">Fit</button>
+<button onclick="fullScreen()">⛶ Full Screen</button>
 </div>
 
-<div id="readerContent">
-<div class="loading"><div class="spinner"></div>কুরআন লোড হচ্ছে...</div>
+<div class="image-area" id="imageArea">
+<div class="loading"><div class="spinner"></div>কুরআনের পৃষ্ঠা লোড হচ্ছে...</div>
 </div>
+
+<div class="control">
+<button onclick="changePage(-1)">← Previous Page</button>
+<button class="primary" onclick="changePage(1)">Next Page →</button>
+</div>
+
 </main>
-
-<!-- RIGHT SIDEBAR -->
-<aside class="panel right-side">
-<div class="panel-title">✦ Study Center</div>
-<div class="right-grid">
-<div class="right-section">
-<h3>📚 Tafsir Library</h3>
-<p>একটি আয়াত নির্বাচন করে তার তাফসির পড়ুন।</p>
-<select id="globalTafsir">
-<option value="Ibn Kathir">Tafsir Ibn Kathir</option>
-<option value="Maarif Ul Quran">Maarif Ul Quran</option>
-<option value="Tazkirul Quran">Tazkirul Quran</option>
-</select>
 </div>
 
-<div class="right-section">
-<h3>📖 Reading Progress</h3>
-<p id="progressText">পড়া শুরু হয়নি</p>
-<div class="progress"><div id="progressBar"></div></div>
-<p id="lastRead">শেষ পড়া: নেই</p>
-<button class="tool-btn" onclick="continueReading()">Continue Reading</button>
-</div>
-
-<div class="right-section">
-<h3>🕌 Quick Navigation</h3>
-<div class="right-links">
-<button onclick="goToPage(1)">First Page</button>
-<button onclick="goToPage(2)">Surah Al-Baqarah</button>
-<button onclick="goToPage(187)">Surah Al-Kahf (আনুমানিক)</button>
-<button onclick="goToPage(582)">Surah An-Nas</button>
-</div>
-</div>
-
-<div class="right-section">
-<h3>🔖 Bookmarks</h3>
-<p id="bookmarkCount">0 টি সংরক্ষিত আয়াত</p>
-<button class="tool-btn" onclick="showBookmarks()">Open Bookmarks</button>
-</div>
-</div>
-</aside>
-
-</div>
-
-<footer>
-<div style="font:25px Amiri;color:var(--green)">
-وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا
-</div>
-<p>Al-Quran Digital Reader • Quran text and tafsir are served by external APIs.</p>
+<footer class="footer">
+<div style="font-size:23px;color:var(--green)">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div>
+<p>Al-Quran Digital Mushaf • 604 Pages</p>
 </footer>
 
-<audio id="audio"></audio>
 <div class="toast" id="toast"></div>
 
 <script>
-const API='https://api.alquran.cloud/v1';
-const TAFSIR_API='https://quranapi.pages.dev/api/tafsir';
+const IMAGE_API='https://api.islamic.app/v1/mushaf/page/';
+const QURAN_API='https://api.alquran.cloud/v1';
 
-let page=1;
-let navMode='page';
+let page=Number(localStorage.getItem('mushafPage')||1);
+let zoom=100;
+let mode='page';
 let surahs=[];
-let verses=[];
-let audioList=[];
-let bookmarks=JSON.parse(localStorage.getItem('qBookmarks')||'[]');
-let tafsirCache={};
-let currentAudio=0;
-let lastPage=Number(localStorage.getItem('qLastPage')||1);
-let bookmarkMode=false;
 
 const $=id=>document.getElementById(id);
 
+function notify(msg){
+ const t=$('toast');
+ t.textContent=msg;t.style.display='block';
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.style.display='none',2000);
+}
+
+function switchTab(m){
+ mode=m;
+ ['page','surah','juz'].forEach(x=>{
+ $(x+'Tab').classList.toggle('active',x===m);
+ });
+ $('navSearch').value='';
+ renderList();
+}
+
 async function getJSON(url){
  const r=await fetch(url);
- if(!r.ok)throw Error('API error '+r.status);
+ if(!r.ok)throw Error('Network error');
  const j=await r.json();
- return j.data!==undefined?j.data:j;
+ return j.data;
 }
 
-function notify(t){
- const e=$('toast');e.textContent=t;e.style.display='block';
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>e.style.display='none',2400);
+function renderList(){
+ const list=$('navList');
+ if(mode==='page'){
+ list.innerHTML=Array.from({length:604},(_,i)=>`
+ <div class="nav-item ${page===i+1?'active':''}"
+ data-search="page ${i+1}"
+ onclick="goPage(${i+1})">
+ <div class="num">${i+1}</div>
+ <div class="nav-info"><b>Page ${i+1}</b>
+ <small>Madani Mushaf</small></div>
+ </div>`).join('');
+ }
+ if(mode==='surah'){
+ list.innerHTML=surahs.map(s=>`
+ <div class="nav-item" data-search="${s.englishName.toLowerCase()}"
+ onclick="goSurah(${s.number})">
+ <div class="num">${s.number}</div>
+ <div class="nav-info"><b>${s.englishName}</b>
+ <small>${s.numberOfAyahs} Ayahs</small></div>
+ </div>`).join('');
+ }
+ if(mode==='juz'){
+ list.innerHTML=Array.from({length:30},(_,i)=>`
+ <div class="nav-item" data-search="juz ${i+1}"
+ onclick="goJuz(${i+1})">
+ <div class="num">${i+1}</div>
+ <div class="nav-info"><b>পারা ${i+1}</b>
+ <small>Juz ${i+1}</small></div>
+ </div>`).join('');
+ }
 }
 
-function escapeHTML(s=''){
- return String(s).replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;',
- '"':'&quot;',"'":'&#39;'
- }[c]));
+function filterList(){
+ const q=$('navSearch').value.toLowerCase();
+ document.querySelectorAll('.nav-item').forEach(el=>{
+ el.style.display=el.dataset.search.includes(q)?'flex':'none';
+ });
+}
+
+function goPage(n){
+ n=Math.max(1,Math.min(604,Number(n)));
+ if(!Number.isInteger(n))return;
+ page=n;zoom=100;
+ $('pageLabel').textContent=`Page ${page} / 604`;
+ $('pageInput').value=page;
+ $('readerTitle').textContent='মদিনা মুসহাফ';
+ $('readerSubtitle').textContent='পৃষ্ঠা '+page+' • সম্পূর্ণ পৃষ্ঠার ছবি';
+ $('imageArea').innerHTML=
+ '<div class="loading"><div class="spinner"></div>পৃষ্ঠা লোড হচ্ছে...</div>';
+
+ const img=new Image();
+ img.className='mushaf-image';
+ img.alt='Holy Quran Madani Mushaf Page '+page;
+ img.style.width='100%';
+ img.style.maxWidth='760px';
+
+ img.onload=()=>{
+ $('imageArea').innerHTML='';
+ $('imageArea').appendChild(img);
+ img.style.width=zoom+'%';
+ };
+ img.onerror=()=>{
+ $('imageArea').innerHTML=
+ '<div class="loading">ছবিটি লোড করা যায়নি। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।</div>';
+ };
+ img.src=IMAGE_API+page+'.svg?font=uthmani&theme=light&width=900';
+
+ localStorage.setItem('mushafPage',page);
+ renderList();
+}
+
+async function goSurah(n){
+ try{
+ const data=await getJSON(`${QURAN_API}/surah/${n}`);
+ const p=data.ayahs[0].page;
+ switchTab('page');
+ goPage(p);
+ $('readerSubtitle').textContent=
+ data.englishName+' • '+data.englishNameTranslation;
+ }catch(e){notify('সূরা লোড করা যায়নি');}
+}
+
+async function goJuz(n){
+ try{
+ const data=await getJSON(`${QURAN_API}/juz/${n}/quran-uthmani`);
+ const p=data.ayahs[0].page;
+ switchTab('page');
+ goPage(p);
+ $('readerSubtitle').textContent='পারা '+n;
+ }catch(e){notify('পারা লোড করা যায়নি');}
+}
+
+function changePage(d){goPage(page+d)}
+function goInputPage(){goPage(Number($('pageInput').value))}
+
+function zoomImage(d){
+ zoom=Math.max(50,Math.min(180,zoom+d*20));
+ const img=document.querySelector('.mushaf-image');
+ if(img)img.style.width=zoom+'%';
+}
+function resetZoom(){
+ zoom=100;
+ const img=document.querySelector('.mushaf-image');
+ if(img)img.style.width='100%';
+}
+function fullScreen(){
+ const img=document.querySelector('.mushaf-image');
+ if(!img){notify('প্রথমে পৃষ্ঠা লোড করুন');return}
+ if(img.requestFullscreen)img.requestFullscreen();
+}
+function toggleTheme(){
+ document.body.classList.toggle('dark');
+ localStorage.setItem('mushafTheme',
+ document.body.classList.contains('dark')?'dark':'light');
+}
+if(localStorage.getItem('mushafTheme')==='dark'){
+ document.body.classList.add('dark');
 }
 
 async function init(){
  try{
- surahs=await getJSON(API+'/surah');
- renderNavigation();
- await goToPage(lastPage,false);
- updateProgress();
+ surahs=await getJSON(QURAN_API+'/surah');
+ renderList();
+ goPage(page);
  }catch(e){
- $('readerContent').innerHTML='<div class="empty">ইন্টারনেট সংযোগ পরীক্ষা করুন এবং Refresh দিন।</div>';
+ $('imageArea').innerHTML=
+ '<div class="loading">ইন্টারনেট সংযোগ পরীক্ষা করুন।</div>';
  }
 }
 
-function switchNav(mode){
- navMode=mode;
- bookmarkMode=false;
- ['Page','Surah','Juz'].forEach(x=>{
- $('tab'+x).classList.toggle('active',x.toLowerCase()===mode);
- });
- $('navSearch').value='';
- renderNavigation();
-}
-
-function renderNavigation(){
- const list=$('navList');
- if(navMode==='page'){
- list.innerHTML=Array.from({length:604},(_,i)=>`
- <div class="nav-item ${page===i+1?'active':''}" data-search="page ${i+1}"
- onclick="goToPage(${i+1})">
- <div class="nav-num">${i+1}</div>
- <div class="nav-info"><b>Page ${i+1}</b><small>Madani Mushaf</small></div>
- </div>`).join('');
- }
- else if(navMode==='surah'){
- list.innerHTML=surahs.map(s=>`
- <div class="nav-item" data-search="${s.englishName} ${s.englishNameTranslation} ${s.number}"
- onclick="goToSurah(${s.number})">
- <div class="nav-num">${s.number}</div>
- <div class="nav-info"><b>${escapeHTML(s.englishName)}</b>
- <small>${s.numberOfAyahs} Ayahs</small></div>
- <span class="nav-ar">${escapeHTML(s.name)}</span>
- </div>`).join('');
- }
- else{
- list.innerHTML=Array.from({length:30},(_,i)=>`
- <div class="nav-item" data-search="juz ${i+1}"
- onclick="goToJuz(${i+1})">
- <div class="nav-num">${i+1}</div>
- <div class="nav-info"><b>পারা ${i+1}</b><small>Juz ${i+1}</small></div>
- </div>`).join('');
- }
-}
-
-function filterNavigation(){
- const q=$('navSearch').value.toLowerCase();
- document.querySelectorAll('#navList .nav-item').forEach(el=>{
- el.style.display=el.dataset.search.toLowerCase().includes(q)?'flex':'none';
- });
-}
-
-async function goToPage(n,scroll=true){
- n=Math.max(1,Math.min(604,Number(n)));
- page=n;bookmarkMode=false;
- $('pageLabel').textContent=`Page ${n} / 604`;
- $('readerTitle').textContent='Loading...';
- $('readerContent').innerHTML='<div class="loading"><div class="spinner"></div>পৃষ্ঠা লোড হচ্ছে...</div>';
- $('bismillah').style.display='none';
-
- try{
- const [ar,bn,en]=await Promise.all([
- getJSON(`${API}/page/${n}/quran-uthmani`),
- getJSON(`${API}/page/${n}/bn.bengali`),
- getJSON(`${API}/page/${n}/en.sahih`)
- ]);
- verses=ar.ayahs.map((a,i)=>({
- number:a.number,
- surah:a.surah,
- numberInSurah:a.numberInSurah,
- juz:a.juz,
- arabic:a.text,
- bn:bn.ayahs[i]?.text||'',
- en:en.ayahs[i]?.text||''
- }));
- audioList=[];
- currentAudio=0;
- $('readerTitle').textContent='Mushaf Page '+n;
- $('readerSubtitle').textContent=verses[0]?.surah?.englishName||'Holy Quran';
- $('bismillah').style.display='none';
- renderPage();
- localStorage.setItem('qLastPage',n);
- lastPage=n;
- renderNavigation();
- updateProgress();
- if(scroll)$('readerTitle').scrollIntoView({behavior:'smooth',block:'nearest'});
- }catch(e){
- $('readerContent').innerHTML='<div class="empty">পৃষ্ঠা লোড করা যায়নি। আবার চেষ্টা করুন।</div>';
- }
-}
-
-function renderPage(){
- const mode=$('translationSelect').value;
- $('readerContent').innerHTML=verses.map((v,i)=>{
- const saved=bookmarks.some(b=>b.number===v.number);
- return `
- <article class="ayah" id="verse-${v.number}">
- <div class="ayah-top">
- <span class="ayah-number">${escapeHTML(v.surah.englishName)} • ${v.numberInSurah}</span>
- <div class="actions">
- <button onclick="playAyah(${i})" title="Audio">▶</button>
- <button onclick="saveBookmark(${i})" title="Bookmark">${saved?'★':'☆'}</button>
- <button onclick="openTafsir(${i})" title="Tafsir">📚</button>
- </div>
- </div>
- <div class="arabic">${escapeHTML(v.arabic)}</div>
- ${mode==='bn'||mode==='both'?`<div class="bn">${escapeHTML(v.bn)}</div>`:''}
- ${mode==='en'||mode==='both'?`<div class="en">${escapeHTML(v.en)}</div>`:''}
- <div class="tafsir-box" id="tafsir-${v.number}">
- <select onchange="loadTafsir(${i},this.value)">
- <option value="Ibn Kathir">Tafsir Ibn Kathir</option>
- <option value="Maarif Ul Quran">Maarif Ul Quran</option>
- <option value="Tazkirul Quran">Tazkirul Quran</option>
- </select>
- <div class="tafsir-content" id="tafsirText-${v.number}"></div>
- </div>
- </article>`;
- }).join('');
-}
-
-async function goToSurah(id){
- try{
- const s=surahs[id-1];
- const data=await getJSON(`${API}/surah/${id}`);
- const firstPage=data.ayahs[0].page;
- switchNav('page');
- await goToPage(firstPage);
- $('readerSubtitle').textContent=s.englishName+' • '+s.englishNameTranslation;
- }catch(e){notify('সূরা খুঁজে পাওয়া যায়নি');}
-}
-
-async function goToJuz(id){
- try{
- const data=await getJSON(`${API}/juz/${id}/quran-uthmani`);
- const firstPage=data.ayahs[0].page;
- switchNav('page');
- await goToPage(firstPage);
- $('readerSubtitle').textContent='পারা '+id;
- }catch(e){notify('পারা লোড করা যায়নি');}
-}
-
-function changePage(delta){goToPage(page+delta)}
-
-async function openTafsir(i){
- const v=verses[i];
- const box=$('tafsir-'+v.number);
- box.classList.toggle('open');
- if(box.classList.contains('open')){
- const selected=$('globalTafsir').value;
- box.querySelector('select').value=selected;
- await loadTafsir(i,selected);
- }
-}
-
-async function loadTafsir(i,author){
- const v=verses[i];
- const target=$('tafsirText-'+v.number);
- const key=v.surah.number+'_'+v.numberInSurah+'_'+author;
- target.textContent='তাফসির লোড হচ্ছে...';
- try{
- if(!tafsirCache[key]){
- const data=await fetch(`${TAFSIR_API}/${v.surah.number}_${v.numberInSurah}.json`).then(r=>{
- if(!r.ok)throw Error('Tafsir unavailable');
- return r.json();
- });
- tafsirCache[key]=data.tafsirs||[];
- }
- const result=tafsirCache[key].find(t=>t.author===author);
- if(!result||!result.content){
- target.textContent='এই আয়াতের জন্য নির্বাচিত তাফসির পাওয়া যায়নি।';
- return;
- }
- target.textContent=
- (result.groupVerse?result.groupVerse+'\n\n':'')+
- result.content.replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&');
- }catch(e){
- target.textContent='তাফসির লোড করা যায়নি। পরে আবার চেষ্টা করুন।';
- }
-}
-
-function saveBookmark(i){
- const v=verses[i];
- const idx=bookmarks.findIndex(b=>b.number===v.number);
- if(idx>=0){
- bookmarks.splice(idx,1);
- notify('বুকমার্ক সরানো হয়েছে');
- }else{
- bookmarks.push({
- number:v.number,
- surah:v.surah.number,
- surahName:v.surah.englishName,
- ayah:v.numberInSurah,
- arabic:v.arabic,
- page:page
- });
- notify('বুকমার্ক সংরক্ষিত হয়েছে');
- }
- localStorage.setItem('qBookmarks',JSON.stringify(bookmarks));
- $('bookmarkCount').textContent=bookmarks.length+' টি সংরক্ষিত আয়াত';
- renderPage();
-}
-
-function showBookmarks(){
- bookmarkMode=true;
- switchNav('page');
- $('readerTitle').textContent='Saved Bookmarks';
- $('readerSubtitle').textContent=bookmarks.length+' টি সংরক্ষিত আয়াত';
- $('bismillah').style.display='none';
- if(!bookmarks.length){
- $('readerContent').innerHTML='<div class="empty">এখনো কোনো বুকমার্ক নেই।</div>';
- return;
- }
- $('readerContent').innerHTML=bookmarks.map(b=>`
- <article class="ayah">
- <div class="ayah-top">
- <span class="ayah-number">${escapeHTML(b.surahName)} • ${b.ayah}</span>
- <div class="actions">
- <button onclick="goToPage(${b.page}).then(()=>setTimeout(()=>document.getElementById('verse-${b.number}')?.scrollIntoView(),400))">Open</button>
- <button onclick="removeBookmark(${b.number})">✕</button>
- </div>
- </div>
- <div class="arabic">${escapeHTML(b.arabic)}</div>
- </article>`).join('');
-}
-
-function removeBookmark(number){
- bookmarks=bookmarks.filter(b=>b.number!==number);
- localStorage.setItem('qBookmarks',JSON.stringify(bookmarks));
- showBookmarks();
- $('bookmarkCount').textContent=bookmarks.length+' টি সংরক্ষিত আয়াত';
-}
-
-async function playAyah(i){
- const v=verses[i];
- try{
- const data=await getJSON(`${API}/ayah/${v.number}/ar.alafasy`);
- const url=data.audio;
- if(!url)throw Error();
- $('audio').src=url;
- $('audio').play();
- }catch(e){notify('অডিও পাওয়া যায়নি');}
-}
-
-function playPage(){
- if(!verses.length)return;
- currentAudio=0;
- playAyah(currentAudio);
- $('audio').onended=()=>{
- currentAudio++;
- if(currentAudio<verses.length)playAyah(currentAudio);
- else notify('পৃষ্ঠা তিলাওয়াত শেষ');
- };
-}
-
-function searchQuran(){
- const q=$('searchInput').value.trim().toLowerCase();
- if(!q)return;
- const s=surahs.find(x=>
- x.englishName.toLowerCase().includes(q)||
- x.englishNameTranslation.toLowerCase().includes(q)||
- String(x.number)===q
- );
- if(s){goToSurah(s.number);return;}
- const v=q.match(/^(\d+):(\d+)$/);
- if(v){
- const sNo=Number(v[1]),aNo=Number(v[2]);
- if(sNo<1||sNo>114||aNo<1||aNo>surahs[sNo-1].numberOfAyahs){
- notify('আয়াত নম্বর সঠিক নয়');return;
- }
- getJSON(`${API}/surah/${sNo}`).then(d=>{
- const ayah=d.ayahs[aNo-1];
- goToPage(ayah.page).then(()=>{
- setTimeout(()=>document.getElementById('verse-'+ayah.number)?.scrollIntoView({behavior:'smooth'}),500);
- });
- }).catch(()=>notify('আয়াত পাওয়া যায়নি'));
- return;
- }
- notify('সূরা বা আয়াত খুঁজে পাওয়া যায়নি। আয়াতের জন্য 2:255 লিখুন।');
-}
-
-function continueReading(){
- goToPage(lastPage);
-}
-
-function updateProgress(){
- $('progressText').textContent='মোট ৬০৪ পৃষ্ঠার মধ্যে '+lastPage+' পৃষ্ঠা';
- $('progressBar').style.width=(lastPage/604*100)+'%';
- $('lastRead').textContent='শেষ পড়া: Page '+lastPage;
- $('bookmarkCount').textContent=bookmarks.length+' টি সংরক্ষিত আয়াত';
-}
-
-function toggleTheme(){
- document.body.classList.toggle('dark');
- const mode=document.body.classList.contains('dark')?'dark':'light';
- localStorage.setItem('qTheme',mode);
-}
-if(localStorage.getItem('qTheme')==='dark')document.body.classList.add('dark');
-
-function goToPageFromHash(){}
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft')changePage(-1);
+ if(e.key==='ArrowRight')changePage(1);
+});
 init();
 </script>
 </body>
