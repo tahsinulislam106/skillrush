@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>আল কুরআন</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri&family=Tiro+Bangla&family=Galada&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f7f6;--card:#fff;--ink:#12302e;--soft:#5b7471;--line:#d3e2df;--main:#0d5c63;--red:#c0262d;--ar:30px;--tx:16px}
 body.dark{--bg:#0c1b1d;--card:#132729;--ink:#e6f1ef;--soft:#9db8b4;--line:#254245;--main:#5cc2b8;--red:#ff7b80}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--tx)/1.75 'Hind Siliguri',sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--tx)/1.75 'SutonnyOMJ','Tiro Bangla',sans-serif}
 nav{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:2px solid var(--main);display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:8px}
 button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
 button{cursor:pointer}
@@ -19,7 +19,7 @@ main{max-width:820px;margin:auto;padding:16px 16px 90px}
 .aya{background:var(--card);padding:14px;border-bottom:1px solid var(--line)}
 .ar{font-family:'Amiri Quran',serif;font-size:var(--ar);line-height:2.3;direction:rtl;text-align:right}
 .w{display:inline-block;text-align:center;margin:0 6px;cursor:pointer;vertical-align:top}
-.w small{display:block;font:13px/1.4 'Hind Siliguri',sans-serif;color:var(--soft);direction:ltr}
+.w small{display:block;font:13px/1.4 'SutonnyOMJ','Tiro Bangla',sans-serif;color:var(--soft);direction:ltr}
 .playing{border-right:6px solid var(--red)}.playing .ar{color:var(--red)}
 .taf{white-space:pre-wrap;border-left:3px solid var(--main);padding-left:12px;margin-top:8px}
 .taf[dir=rtl]{border:0;border-right:3px solid var(--main);padding:0 12px 0 0;font:20px/2 'Amiri',serif}
@@ -47,6 +47,26 @@ button:active{transform:translateY(4px);box-shadow:none}
 .pg:last-child{transform-origin:left;transform:rotateY(-22deg);border-radius:0 10px 10px 0}
 @keyframes float{50%{transform:rotateX(30deg) translateY(-10px)}}
 @media(prefers-reduced-motion:reduce){.book{animation:none}}
+.mus{perspective:1600px}
+.leaf{background:#fbf5e2;color:#2b210d;border:10px double #b8892a;border-radius:6px 18px 18px 6px;padding:18px;box-shadow:-6px 6px 0 #e4d7ac,-12px 12px 0 #5a3d12;transform-origin:right center;text-align:justify}
+.leaf.ar{text-align:justify}.flip{animation:flip .7s ease-out}
+@keyframes flip{from{transform:rotateY(75deg);opacity:.3}}
+@media(prefers-reduced-motion:reduce){.flip{animation:none}}
+h2,h3,nav button{font-family:'Galada','Tiro Bangla',serif}
+
+body[data-p=read]{--gold:#1f9d78}body[data-p=tafsir]{--gold:#c97a2e}body[data-p=listen]{--gold:#3f86d6}
+main{counter-reset:none}
+.bar{background:var(--card);padding:12px;border-radius:18px;border-bottom:4px solid var(--gold);position:sticky;top:72px;z-index:1}
+.aya{position:relative;padding:34px 18px 18px;margin-top:30px;border-top:5px solid var(--gold);background:linear-gradient(160deg,var(--card),var(--bg))}
+.aya[id]::before{content:attr(data-n);position:absolute;top:-24px;left:50%;translate:-50%;width:46px;height:46px;display:grid;place-items:center;background:var(--gold);color:#fff;border-radius:14px;rotate:45deg}
+.aya[id]::after{content:attr(data-n);position:absolute;top:-24px;left:50%;translate:-50%;width:46px;height:46px;display:grid;place-items:center;color:#fff;font-weight:600}
+.aya[id]::before{color:transparent}
+.aya>.ar{padding:8px 4px;border-bottom:2px dashed var(--line);margin-bottom:12px}
+.aya [lang=en]{color:var(--soft);font-style:italic;margin:6px 0 10px}
+.w{background:var(--bg);border:1px solid var(--line);border-bottom:4px solid var(--gold);border-radius:14px;padding:0 10px 6px;margin:6px 4px;transition:transform .15s}
+.w:hover{transform:translateY(-4px)}
+.taf,.taf[dir=rtl]{background:var(--card);border:1px solid var(--line);border-top:4px double var(--gold);border-radius:4px 4px 18px 18px;padding:16px;margin:14px 0;max-height:340px;overflow:auto}
+.taf::before{content:"তাফসীর";display:block;font-weight:600;color:var(--gold)}
 </style>
 </head>
 <body>
@@ -69,7 +89,7 @@ let page='home', surahs=[], token=0, cur=0, total=0;
 const PAGES={home:'হোম',read:'রিডিং',tafsir:'তাফসীর',listen:'লিসেনিং',profile:'প্রোফাইল'};
 
 function style(){document.body.classList.toggle('dark',S.dark);document.documentElement.style.setProperty('--ar',S.ar+'px');document.documentElement.style.setProperty('--tx',S.tx+'px')}
-function go(p){page=p;au.pause();au.hidden=true;cur=0;
+function go(p){page=p;document.body.dataset.p=p;au.pause();au.hidden=true;cur=0;
  $('#nav').innerHTML=Object.entries(PAGES).map(([k,n])=>`<button class="${k==p?'on':''}" onclick="go('${k}')">${n}</button>`).join('');
  render()}
 function open_(s,a,p){S.s=s;save();go(p||'read');if(a)setTimeout(()=>$('#a'+a)?.scrollIntoView({block:'center'}),1500)}
@@ -105,7 +125,7 @@ async function render(){
   main.innerHTML=head+'</div>'+data[0].ayahs.map((a,i)=>{
    const k=a.numberInSurah;
    const ar=words?words[i].words.map((w,x)=>w.char_type_name=='word'?`<span class="w" data-w="${esc(w.text_uthmani)}" data-m="${esc(w.translation?.text)}" data-l="${n}:${k}:${x+1}">${esc(w.text_uthmani)}<small>${esc(w.translation?.text)}</small></span>`:'').join(''):esc(a.text);
-   return `<section class="aya" id="a${k}"><div class="ar">${ar} ﴿${k.toLocaleString('ar-EG')}﴾</div>
+   return `<section class="aya" id="a${k}" data-n="${k}"><div class="ar">${ar} ﴿${k.toLocaleString('ar-EG')}﴾</div>
    <div>${esc(data[1].ayahs[i].text)}</div><div lang="en">${esc(data[2].ayahs[i].text)}</div>
    ${tf?`<div class="taf" ${S.taf.startsWith('ar-')?'dir="rtl"':''}>${esc(tf[k]||'এই আয়াতের আলাদা তাফসীর এই গ্রন্থে নেই (আগের আয়াতের সাথে থাকতে পারে)।')}</div>`:''}
    <button onclick="mark(${n},${k},this)">${S.marks.includes(n+':'+k)?'★':'☆'} বুকমার্ক</button>
@@ -131,6 +151,64 @@ function profile(){main.innerHTML=`<h2>প্রোফাইল ও সেটি
  <p>বাংলা/ইংরেজি সাইজ <input type="range" min="13" max="24" value="${S.tx}" oninput="S.tx=+this.value;style();save()"></p>
  <p><button onclick="S.dark=!S.dark;style();save()">লাইট / ডার্ক থিম</button></p>
  <h3>বুকমার্ক</h3>${S.marks.map(m=>{const[s,a]=m.split(':');return `<button onclick="open_(${+s},${+a})">${+s}:${+a}</button>`}).join(' ')||'☆ চাপলে আয়াত এখানে জমা হবে।'}`}
+
+PAGES.more='আরও';
+let rep=1,done=1,sleeper;
+const el=h=>{const d=document.createElement('div');d.className='tool';d.innerHTML=h;return d};
+const base=render;
+render=async function(){
+ if(page=='more'){token++;style();more();return}
+ await base();
+ if(main.querySelector('.tool'))return;
+ if(page=='home'&&main.querySelector('.list')){
+  main.querySelector('.list').before(el(`${S.name?`<h3>আসসালামু আলাইকুম, ${esc(S.name)}</h3>`:''}
+  <div class="bar"><input placeholder="সূরার নাম বা নম্বর (English)" oninput="findSura(this.value)">
+  <select onchange="para(this.value)"><option value="">পারা বাছুন</option>${Array.from({length:30},(_,i)=>`<option value="${i+1}">পারা ${i+1}</option>`).join('')}</select></div>
+  <div class="bar"><input id="q" placeholder="অনুবাদে শব্দ খুঁজুন"><button onclick="search()">খুঁজুন</button></div><div id="res"></div><div class="aya" id="daily"></div>`));
+  daily()}
+ if(page=='listen'&&main.querySelector('.bar'))main.querySelector('.bar').after(el(`<div class="bar">
+  <select onchange="rep=+this.value;done=1">${opts({1:'প্রতি আয়াত ১ বার',3:'৩ বার',5:'৫ বার',10:'১০ বার'},rep)}</select>
+  <select onchange="sleep(+this.value)">${opts({0:'স্লিপ টাইমার বন্ধ',10:'১০ মিনিট',30:'৩০ মিনিট',60:'৬০ মিনিট'},0)}</select></div>`))};
+function findSura(v){v=v.toLowerCase();document.querySelectorAll('.list button').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(v))}
+async function para(n){if(!n)return;try{const a=(await get(`${API}/juz/${n}/quran-uthmani`)).data.ayahs[0];open_(a.surah.number,a.numberInSurah)}catch(e){alert('পারা লোড হয়নি')}}
+async function search(){const v=$('#q').value.trim(),r=$('#res');if(!v)return;r.textContent='খুঁজছি…';
+ try{const ed=/[a-z]/i.test(v)?'en.sahih':'bn.bengali';const m=(await get(`${API}/search/${encodeURIComponent(v)}/all/${ed}`)).data.matches.slice(0,20);
+ r.innerHTML=m.map(x=>`<p><button onclick="open_(${x.surah.number},${x.numberInSurah})">${x.surah.number}:${x.numberInSurah}</button> ${esc(x.text)}</p>`).join('')}catch(e){r.textContent='কিছু পাওয়া যায়নি।'}}
+async function daily(){const n=Math.floor(Date.now()/864e5)%6236+1;try{const d=(await get(`${API}/ayah/${n}/editions/quran-uthmani,bn.bengali`)).data,b=$('#daily');
+ if(b)b.innerHTML=`<b>আজকের আয়াত (${d[0].surah.number}:${d[0].numberInSurah})</b><div class="ar">${esc(d[0].text)}</div>${esc(d[1].text)}`}catch(e){}}
+function sleep(m){clearTimeout(sleeper);if(m)sleeper=setTimeout(()=>au.pause(),m*6e4)}
+au.onended=()=>{if(done<rep){done++;play(cur)}else{done=1;if(cur<total)play(cur+1)}};
+function more(){main.innerHTML=`<div class="aya" style="text-align:center"><h3>তাসবীহ</h3><button style="font-size:48px;width:160px;height:160px;border-radius:50%" onclick="S.tas=(S.tas||0)+1;this.textContent=S.tas;save()">${S.tas||0}</button><p><button onclick="S.tas=0;save();more()">শূন্য করুন</button></p></div>
+ <div class="aya"><h3>নামাজের সময় ও কিবলা</h3><button onclick="salah()">আমার লোকেশন দিয়ে দেখুন</button><div id="sal"></div></div>`}
+function salah(){const o=$('#sal');o.textContent='লোড হচ্ছে…';
+ navigator.geolocation.getCurrentPosition(async({coords:c})=>{try{
+  const t=(await get(`https://api.aladhan.com/v1/timings?latitude=${c.latitude}&longitude=${c.longitude}&method=1&school=1`)).data.timings;
+  const q=(await get(`https://api.aladhan.com/v1/qibla/${c.latitude}/${c.longitude}`)).data.direction;
+  o.innerHTML=Object.entries({Fajr:'ফজর',Sunrise:'সূর্যোদয়',Dhuhr:'যোহর',Asr:'আসর',Maghrib:'মাগরিব',Isha:'ইশা'}).map(([k,n])=>`<p>${n}: <b>${t[k]}</b></p>`).join('')+`<p>কিবলা: উত্তর দিক থেকে ঘড়ির কাঁটার দিকে <b>${q.toFixed(1)}°</b></p>`
+ }catch(e){o.textContent='সময় আনা যায়নি। আবার চেষ্টা করুন।'}},()=>o.textContent='লোকেশনের অনুমতি দিলে সময় দেখা যাবে।')}
+
+PAGES.book='মুসহাফ';PAGES.hadith='হাদিস';
+const prev=render;
+render=async function(){
+ if(page!='book'&&page!='hadith')return prev();
+ const t=++token;style();
+ if(page=='book')return mushaf(t);
+ hadith(t)};
+async function mushaf(t){const n=S.pg||1;main.innerHTML='পাতা লোড হচ্ছে…';
+ try{const a=(await get(`${API}/page/${n}/quran-uthmani`)).data.ayahs;if(t!=token)return;
+ main.innerHTML=`<div class="bar" style="justify-content:center"><button onclick="turn(1)">পরের পাতা</button><input type="number" min="1" max="604" value="${n}" style="width:90px" onchange="turn(this.value-S.pg)"><button onclick="turn(-1)">আগের পাতা</button></div>
+ <div class="mus"><div class="leaf ar flip">${a.map(x=>`${x.numberInSurah==1?`<div style="text-align:center;border:2px solid #b8892a">${x.surah.name}</div>`:''}${esc(x.text)} ﴿${x.numberInSurah.toLocaleString('ar-EG')}﴾ `).join('')}</div></div>`;
+ let x0;const l=main.querySelector('.leaf');l.ontouchstart=e=>x0=e.touches[0].clientX;
+ l.ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)turn(d>0?1:-1)}
+ }catch(e){if(t==token)main.innerHTML='পাতা লোড হয়নি। <button onclick="render()">আবার চেষ্টা করুন</button>'}}
+S.pg=S.pg||1;
+function turn(d){S.pg=Math.min(604,Math.max(1,S.pg+Number(d)));save();render()}
+const BOOKS={bukhari:'সহীহ বুখারী',muslim:'সহীহ মুসলিম',abudawud:'আবু দাউদ',tirmidhi:'তিরমিযী',nasai:'নাসাঈ',ibnmajah:'ইবনে মাজাহ'};
+let hb='bukhari',hs=1;
+async function hadith(t){main.innerHTML=`<div class="bar"><select onchange="hb=this.value;hs=1;render()">${opts(BOOKS,hb)}</select><label>অধ্যায় <input type="number" min="1" value="${hs}" style="width:80px" onchange="hs=+this.value||1;render()"></label></div><div id="hd">লোড হচ্ছে…</div>`;
+ try{const j=await get(`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ben-${hb}/sections/${hs}.json`);if(t!=token)return;
+ $('#hd').innerHTML=j.hadiths.map(h=>`<div class="aya"><b>হাদিস ${h.hadithnumber}</b><p>${esc(h.text)}</p></div>`).join('')}
+ catch(e){if(t==token)$('#hd').textContent='এই অধ্যায় পাওয়া যায়নি। অন্য নম্বর দিন।'}}
 go('home');
 </script>
 </body>
