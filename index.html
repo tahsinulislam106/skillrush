@@ -209,6 +209,14 @@ async function hadith(t){main.innerHTML=`<div class="bar"><select onchange="hb=t
  try{const j=await get(`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ben-${hb}/sections/${hs}.json`);if(t!=token)return;
  $('#hd').innerHTML=j.hadiths.map(h=>`<div class="aya"><b>হাদিস ${h.hadithnumber}</b><p>${esc(h.text)}</p></div>`).join('')}
  catch(e){if(t==token)$('#hd').textContent='এই অধ্যায় পাওয়া যায়নি। অন্য নম্বর দিন।'}}
+
+function scan(){const l=main.querySelector('.leaf');if(page!='book'||!l||l.querySelector('img'))return;
+ const text=l.innerHTML,i=new Image();i.alt='মুসহাফ পাতা '+S.pg;i.style.cssText='width:100%;display:block';
+ i.onload=()=>{l.style.textAlign='center';l.innerHTML='';l.append(i);const c=document.createElement('a');c.href='https://android.quran.com';c.textContent='পাতার ছবির উৎস: Quran for Android';c.style.fontSize='12px';l.append(c)};
+ i.onerror=()=>{l.insertAdjacentHTML('afterbegin','<p>ছবি লোড হয়নি, তাই সাধারণ লেখা দেখানো হচ্ছে।</p>')};
+ i.src=`https://android.quran.com/data/width_1024/page${String(S.pg).padStart(3,'0')}.png`}
+new MutationObserver(scan).observe(main,{childList:true});
+PAGES.book='হিফজ মুসহাফ';
 go('home');
 </script>
 </body>
