@@ -28,6 +28,25 @@ main{max-width:820px;margin:auto;padding:16px 16px 90px}
 dialog{background:var(--card);color:var(--ink);border:1px solid var(--main);border-radius:10px;max-width:340px;text-align:center}
 a{color:var(--main)}
 audio{position:fixed;bottom:0;left:0;width:100%}
+
+:root{--bg:#eef0fb;--card:#fff;--ink:#1d1b45;--soft:#66648c;--line:#d9daf0;--main:#4b3fb5;--gold:#c99a2e}
+body.dark{--bg:#0f0e2a;--card:#1b1946;--ink:#eeecff;--soft:#aaa7d6;--line:#34317a;--main:#f0c65a;--gold:#f0c65a}
+body{background:radial-gradient(ellipse at top,var(--line),var(--bg) 60%) fixed}
+nav{margin:8px;top:8px;border:1px solid var(--line);border-radius:40px;box-shadow:0 8px 0 var(--line)}
+button{border-radius:12px;box-shadow:0 4px 0 var(--line);transition:transform .12s}
+button:active{transform:translateY(4px);box-shadow:none}
+.aya{border:1px solid var(--line);border-radius:22px;margin-bottom:16px;box-shadow:0 7px 0 var(--line)}
+.playing{border:2px solid var(--red);box-shadow:0 7px 0 var(--red)}
+.list{gap:14px;perspective:900px}
+.list button{border-radius:60px 60px 16px 16px;text-align:center;padding:22px 10px 12px;box-shadow:0 8px 0 var(--line);border-top:3px solid var(--gold)}
+.list button:hover,.list button:focus-visible{transform:rotateX(12deg) translateY(-5px)}
+.scene{perspective:800px;height:200px;display:flex;justify-content:center;align-items:center}
+.book{display:flex;transform-style:preserve-3d;transform:rotateX(38deg);animation:float 6s ease-in-out infinite}
+.pg{width:130px;height:160px;background:#fbf3dc;color:#4a3710;border:6px double #b8892a;display:flex;align-items:center;justify-content:center;font:30px 'Amiri Quran',serif;box-shadow:0 18px 0 #5a3d12}
+.pg:first-child{transform-origin:right;transform:rotateY(22deg);border-radius:10px 0 0 10px}
+.pg:last-child{transform-origin:left;transform:rotateY(-22deg);border-radius:0 10px 10px 0}
+@keyframes float{50%{transform:rotateX(30deg) translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.book{animation:none}}
 </style>
 </head>
 <body>
@@ -39,7 +58,7 @@ audio{position:fixed;bottom:0;left:0;width:100%}
 const API='https://api.alquran.cloud/v1', QC='https://api.quran.com/api/v4', TAF='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir';
 const QARI={'Alafasy_128kbps':'মিশারি আলাফাসি','Abdurrahmaan_As-Sudais_192kbps':'আব্দুর রহমান আস-সুদাইস','Saood_ash-Shuraym_128kbps':'সউদ আশ-শুরাইম','MaherAlMuaiqly128kbps':'মাহের আল-মুআইকলি','Yasser_Ad-Dussary_128kbps':'ইয়াসির আদ-দোসারি','Husary_128kbps':'মাহমুদ খলিল আল-হুসারি'};
 const $=s=>document.querySelector(s), main=$('#main'), au=$('#au');
-let S={s:1,qari:'Alafasy_128kbps',speed:1,ar:30,tx:16,dark:false,wl:'bn',taf:'bn-tafseer-ibn-e-kaseer',name:'',marks:[],last:null};
+let S={s:1,qari:'Alafasy_128kbps',speed:1,ar:30,tx:16,dark:true,wl:'bn',taf:'bn-tafseer-ibn-e-kaseer',name:'',marks:[],last:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem('quran')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('quran',JSON.stringify(S))}catch(e){}};
 const cache={};
@@ -61,7 +80,7 @@ async function render(){
   if(!surahs.length)surahs=(await get(API+'/surah')).data;
   if(t!=token)return;
   if(page=='home'){
-   main.innerHTML=`<h1 class="ar" style="text-align:center">ٱلْقُرْآنُ ٱلْكَرِيمُ</h1>
+   main.innerHTML=`<div class="scene" aria-label="আল কুরআন"><div class="book"><div class="pg">ٱلْكَرِيمُ</div><div class="pg">ٱلْقُرْآنُ</div></div></div>
    ${S.last?`<p><button onclick="open_(${S.last[0]},${S.last[1]})">শেষ পড়া থেকে চালিয়ে যান (${S.last.join(':')})</button></p>`:''}
    <div class="list">${surahs.map(x=>`<button onclick="open_(${x.number})">${x.number}. ${x.englishName}<br><span class="ar" style="font-size:20px">${x.name}</span></button>`).join('')}</div>`;return}
   if(page=='profile'){profile();return}
@@ -98,6 +117,7 @@ function play(k){cur=k;const p=v=>String(v).padStart(3,'0');au.hidden=false;
  document.querySelectorAll('.playing').forEach(e=>e.classList.remove('playing'));
  const el=$('#a'+k);if(el){el.classList.add('playing');el.scrollIntoView({behavior:'smooth',block:'center'})}}
 au.onended=()=>{if(cur<total)play(cur+1)};
+au.onratechange=()=>{};
 function mark(s,a,b){const k=s+':'+a,i=S.marks.indexOf(k);i<0?S.marks.push(k):S.marks.splice(i,1);save();b.textContent=(i<0?'★':'☆')+' বুকমার্ক'}
 main.onclick=e=>{const w=e.target.closest('.w');if(!w)return;const d=w.dataset,
  plain=d.w.replace(/\u0671/g,'ا').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g,'');
