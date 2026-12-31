@@ -1547,5 +1547,108 @@ function openModal(h){ document.getElementById('modal-sheet').innerHTML=h; docum
 function closeModal(){ document.getElementById('modal-backdrop').classList.remove('open'); }
 function shareAyah(i){ state.missions.share=1; persist(); const a=currentAyahs[i]; if(a)shareText(`${a.ar}\n${a.bn}\n(সূরা ${state.surah}:${a.numberInSurah})`); }
 function shareText(t){ if(navigator.share)navigator.share({title:'Quranul Qareem 3D',text:t}).catch(()=>{}); else if(navigator.clipboard){navigator.clipboard.writeText(t);showToast('Copied!');} }
-</script>
+/* =========================================
+   QURANUL QAREEM — GEMMA 4 AI CONNECTION
+   ========================================= */
+
+const QURANUL_QAREEM_AI_URL =
+  "https://red-limit-c554.tahsinulislam106.workers.dev/";
+
+async function performQuranAI() {
+  const input = document.getElementById("ai-search-input");
+  const output = document.getElementById("ai-search-results");
+
+  if (!input || !output) {
+    console.error("AI search elements not found.");
+    return;
+  }
+
+  const question = input.value.trim();
+
+  if (!question) {
+    input.focus();
+    return;
+  }
+
+  if (question.length > 2000) {
+    output.textContent = "প্রশ্নটি ২০০০ অক্ষরের মধ্যে রাখুন।";
+    return;
+  }
+
+  const button = document.querySelector(
+    '#screen-ai-find button[onclick="performQuranAI()"]'
+  );
+
+  output.textContent = "🤖 Gemma 4 উত্তর তৈরি করছে...";
+  if (button) {
+    button.disabled = true;
+    button.textContent = "অপেক্ষা করুন...";
+  }
+
+  try {
+    const response = await fetch(QURANUL_QAREEM_AI_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        question: question
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        data.error || "AI server error: " + response.status
+      );
+    }
+
+    const answer =
+      data.response ||
+      data.output ||
+      data.result ||
+      data.text ||
+      data.answer ||
+      (typeof data === "string"
+        ? data
+        : JSON.stringify(data, null, 2));
+
+    const title = document.createElement("div");
+    title.textContent = "🤖 Quranul Qareem AI — Gemma 4";
+    title.style.cssText =
+      "font-weight:700;color:var(--emerald);margin-bottom:12px;";
+
+    const answerBox = document.createElement("div");
+    answerBox.textContent = String(answer);
+    answerBox.style.cssText =
+      "white-space:pre-wrap;line-height:1.9;text-align:left;color:var(--text-main);";
+
+    const warning = document.createElement("div");
+    warning.textContent =
+      "📖 কুরআন ও হাদিসের রেফারেন্স নির্ভরযোগ্য উৎস থেকে যাচাই করুন।";
+    warning.style.cssText =
+      "font-size:11px;color:var(--text-muted);margin-top:14px;";
+
+    output.replaceChildren(title, answerBox, warning);
+
+    output.style.cssText +=
+      ";display:block;text-align:left;background:var(--bg-card);" +
+      "border:1px solid var(--border);border-radius:14px;" +
+      "padding:16px;margin:12px 0;";
+
+  } catch (error) {
+    console.error("Quranul Qareem AI:", error);
+
+    output.textContent =
+      "AI-এর সঙ্গে সংযোগ করা যায়নি। ইন্টারনেট, Worker URL এবং AI binding পরীক্ষা করুন।";
+
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = "🤖 Ask AI";
+    }
+  }
+}  
+</script>  
 </body>
