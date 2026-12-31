@@ -50,7 +50,6 @@
       .mushaf-container { max-width: 860px; margin: 0 auto; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
     }
 
-    /* Splash */
     #splash-screen {
       position: absolute; inset: 0; z-index: 999;
       background: radial-gradient(circle at center, #083b22 0%, #030805 100%);
@@ -77,12 +76,16 @@
     }
     .icon-btn:hover { background: rgba(255,255,255,0.12); }
 
-    /* Home */
+    /* Home & Author Badge */
     .home-topbar { padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(180deg,#063219 0%,var(--bg-dark) 100%); }
     .crown-btn { width: 34px; height: 34px; border-radius: 50%; border: none; background: linear-gradient(135deg,#facc15,#ca8a04); color: #111; font-size: 15px; cursor: pointer; }
     .avatar-pill { display: flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.12); padding: 4px 7px 4px 10px; border-radius: 99px; cursor: pointer; color: #fff; font-size: 12px; }
     .avatar-circle { width: 26px; height: 26px; border-radius: 50%; background: #10b981; color: #02120a; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .avatar-circle.author-ring { border: 2px solid #facc15; background: linear-gradient(135deg,#facc15,#ca8a04); color: #111; }
     .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .author-badge-pill { background: linear-gradient(135deg,#facc15,#ca8a04); color: #111; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px; letter-spacing: 0.5px; cursor: pointer; }
+    .author-special-card { margin: 8px 14px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(135deg,#3b2f0b,#111827); border: 1.5px solid #eab308; color: #fef08a; display: none; justify-content: space-between; align-items: center; cursor: pointer; }
+    .author-notice-strip { margin: 6px 14px; padding: 10px 14px; border-radius: 12px; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.4); font-size: 12.5px; color: #a7f3d0; display: none; }
 
     .prayer-dual { display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 10px; padding: 6px 14px; }
     .prayer-card-now {
@@ -117,7 +120,6 @@
     .home-pref-card { background: var(--bg-card-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
     .pref-thumb { width: 40px; height: 40px; border-radius: 10px; background: #162920; color: #22c55e; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px; flex-shrink: 0; border: 1px solid rgba(16,185,129,0.25); }
 
-    /* Bottom Nav */
     .bottom-nav { height: 60px; background: var(--bg-card); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5,1fr); z-index: 40; flex-shrink: 0; }
     .nav-tab { background: transparent; border: none; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; cursor: pointer; }
     .nav-tab svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; }
@@ -142,15 +144,15 @@
     .flip-sheet.flipping { opacity: 1; transform: translateZ(2px) rotateY(-170deg); }
     .flip-sheet-face { position: absolute; inset: 0; background: var(--paper-bg); border: 1px solid rgba(234,179,8,0.3); border-radius: 2px 8px 8px 2px; }
 
-    /* Shared Buttons & Inputs */
     .btn-emerald { background: var(--emerald-bright); color: #fff; border: none; padding: 9px 14px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-gold { background: linear-gradient(135deg,#facc15,#ca8a04); color: #111; border: none; padding: 9px 14px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .btn-outline { background: rgba(255,255,255,0.08); color: inherit; border: 1px solid var(--border); padding: 9px 13px; border-radius: 10px; font-weight: 500; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .pill-select { background: #232c37; color: #fff; border: none; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .chip-bar { display: flex; gap: 8px; overflow-x: auto; padding: 8px 14px; }
     .chip-btn { flex: 0 0 auto; padding: 6px 13px; border-radius: 99px; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); font-size: 12px; cursor: pointer; font-weight: 600; }
     .chip-btn.active { background: var(--emerald-bright); color: #fff; border-color: var(--emerald-bright); }
 
-    /* Reader & Word-by-Word */
+    /* Reader */
     .reader-status-strip { background: #0d1218; padding: 4px 12px; display: flex; justify-content: space-between; font-size: 11px; color: #cbd5e1; }
     .reader-topbar { background: #131920; padding: 8px 10px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 6px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 25; }
     .mushaf-container { background: var(--paper-bg); color: var(--paper-text); padding: 10px 16px 95px; min-height: 75vh; width: 100%; transition: background 0.3s,color 0.3s; }
@@ -184,7 +186,6 @@
     .reader-side-drawer.open { transform: translateX(0); }
     .drawer-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 4px; font-size: 12.5px; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.06); }
 
-    /* Lists, Journey, Planners, Stats */
     .search-box-wrap { padding: 10px 14px; background: var(--header-green); display: flex; gap: 8px; align-items: center; }
     .search-input-pill { width: 100%; background: rgba(255,255,255,0.14); border: none; border-radius: 99px; padding: 10px 15px; color: #fff; font-size: 13.5px; outline: none; }
     .search-input-pill::placeholder { color: rgba(255,255,255,0.65); }
@@ -215,7 +216,6 @@
     .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
     .bar-fill { width: 100%; max-width: 26px; background: var(--emerald-bright); border-radius: 6px 6px 0 0; min-height: 4px; }
 
-    /* Tasbeeh, Qibla, Dua, Hub */
     .tasbeeh-wrap { padding: 12px 14px; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 500px; margin: 0 auto; width: 100%; }
     .dhikr-main-card { width: 100%; background: #1e2330; color: #fff; border-radius: 16px; padding: 18px 16px; text-align: center; border: 1px solid var(--border); }
     .dhikr-carousel { display: flex; gap: 10px; overflow-x: auto; width: 100%; padding: 4px 0; }
@@ -252,9 +252,7 @@
   <!-- SPLASH (Black & Emerald Calligraphy Logo) -->
   <div id="splash-screen">
     <svg class="medallion" viewBox="0 0 220 220">
-      <defs>
-        <linearGradient id="emGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#10b981"/></linearGradient>
-      </defs>
+      <defs><linearGradient id="emGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs>
       <rect x="40" y="40" width="140" height="140" rx="12" fill="none" stroke="url(#emGrad)" stroke-width="3.5"/>
       <rect x="40" y="40" width="140" height="140" rx="12" fill="none" stroke="url(#emGrad)" stroke-width="3.5" transform="rotate(45 110 110)"/>
       <circle cx="110" cy="110" r="64" fill="#031109" stroke="url(#emGrad)" stroke-width="3"/>
@@ -271,6 +269,7 @@
       <div><strong style="font-size:14.5px;color:#fff;">Quranul Qareem 3D</strong><div style="font-size:10.5px;color:var(--emerald);">Web & APK Full Suite</div></div>
     </div>
     <button class="side-nav-btn active" data-nav="home" onclick="openScreen('home')">🏠 Home Dashboard</button>
+    <button class="side-nav-btn" id="side-author-btn" style="display:none;color:#fde047;" onclick="openAuthorPanel()">👑 Author Special Panel</button>
     <button class="side-nav-btn" data-nav="3d-quran" onclick="openScreen('3d-quran')">✨ 3D Quran Studio</button>
     <button class="side-nav-btn" data-nav="reader" onclick="openScreen('reader')">📖 Read Mushaf / WBW</button>
     <button class="side-nav-btn" data-nav="surahs" onclick="openScreen('surahs')">📑 114 Surahs & Juz</button>
@@ -299,14 +298,21 @@
             <button class="icon-btn" style="color:#fff;" onclick="openScreen('more')">☰</button>
             <div><h1 style="font-size:17px;color:#fff;">Quranul Qareem</h1><p id="home-date-str" style="font-size:11px;color:#a7f3d0;">Loading...</p></div>
           </div>
-          <div style="display:flex;align-items:center;gap:7px;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span id="home-author-pill" class="author-badge-pill" style="display:none;" onclick="openAuthorPanel()">👑 AUTHOR</span>
             <button class="pill-select" onclick="openScreen('journey')" style="background:rgba(16,185,129,0.2);color:#6ee7b7;">⚡ <span id="home-streak-top">0</span></button>
-            <button class="crown-btn" onclick="openScreen('journey')">👑</button>
             <div class="avatar-pill" onclick="openLoginModal()">
               <div class="avatar-circle" id="home-avatar-letter">G</div>
               <span id="home-user-short" style="max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Gmail</span>
             </div>
           </div>
+        </div>
+
+        <!-- Author Notice (if set) + Author Special Studio Card (ONLY visible to Author Gmail) -->
+        <div id="author-notice-strip" class="author-notice-strip"></div>
+        <div id="author-special-card" class="author-special-card" onclick="openAuthorPanel()">
+          <div><strong>👑 Author Special Control Panel</strong><div style="font-size:11px;color:#fde047;">সব রিওয়ার্ড আনলক • নোটিশ ও ইউজার কন্ট্রোল</div></div>
+          <span style="font-size:20px;">⚙️</span>
         </div>
 
         <div class="home-desktop-grid">
@@ -323,7 +329,6 @@
               </div>
             </div>
 
-            <!-- Engagement Card -->
             <div class="engage-card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                 <div><div style="font-size:11px;color:var(--emerald);font-weight:700;" id="home-last-reading">Last Reading: 1. Al-Fatiha</div><strong style="font-size:14.5px;">Daily Quran Journey</strong></div>
@@ -427,7 +432,7 @@
         <div id="surah-list-container"></div>
       </div>
 
-      <!-- 4. READER (Mushaf / WBW / Tafsir / Hifz + Voice Recorder) -->
+      <!-- 4. READER -->
       <div class="screen" id="screen-reader" style="padding-bottom:0;">
         <div class="reader-status-strip"><span id="reader-prayer-left">Zohr</span><span id="reader-prayer-right">Asr</span></div>
         <div class="reader-topbar">
@@ -504,7 +509,7 @@
         </div>
       </div>
 
-      <!-- 5. QURAN PLANNERS -->
+      <!-- 5. PLANNERS -->
       <div class="screen" id="screen-planners">
         <div class="top-header"><div class="header-left"><button class="icon-btn" onclick="openScreen('home')">❮</button><strong>কুরআন প্ল্যানার (Planners)</strong></div><button class="pill-select" onclick="createCustomPlanner()">+ নতুন</button></div>
         <div class="chip-bar" style="border-bottom:1px solid var(--border);">
@@ -515,13 +520,13 @@
         <div id="planners-body" style="padding-top:8px;"></div>
       </div>
 
-      <!-- 6. TOPIC-WISE AYAH EXPLORER -->
+      <!-- 6. TOPICS -->
       <div class="screen" id="screen-topics">
         <div class="top-header"><div class="header-left"><button class="icon-btn" onclick="openScreen('home')">❮</button><strong>বিষয়ভিত্তিক আয়াত</strong></div></div>
         <div id="topics-body" style="padding:10px 14px;"></div>
       </div>
 
-      <!-- 7. DAILY JOURNEY & REWARDS -->
+      <!-- 7. JOURNEY & REWARDS -->
       <div class="screen" id="screen-journey">
         <div class="top-header"><div class="header-left"><button class="icon-btn" onclick="openScreen('home')">❮</button><strong>Daily Journey & Rewards</strong></div></div>
         <div style="padding:10px 14px;">
@@ -544,13 +549,13 @@
         <div id="library-body" style="padding:12px 14px;"></div>
       </div>
 
-      <!-- 9. STATISTICS -->
+      <!-- 9. STATS -->
       <div class="screen" id="screen-stats">
         <div class="top-header"><div class="header-left"><button class="icon-btn" onclick="openScreen('home')">❮</button><strong>পরিসংখ্যান (Statistics)</strong></div></div>
         <div id="stats-body" style="padding:14px;"></div>
       </div>
 
-      <!-- 10. PRAYER TIMES & ADHAN ALARM -->
+      <!-- 10. PRAYER -->
       <div class="screen" id="screen-prayer">
         <div class="top-header"><div class="header-left"><button class="icon-btn" onclick="openScreen('home')">❮</button><strong>Prayer & Adhan Alarm</strong></div><div><button class="icon-btn" onclick="openAlarmSettingsModal()">🔔</button><button class="icon-btn" onclick="promptCity()">📍</button></div></div>
         <div style="padding:12px 14px;background:var(--bg-card);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
@@ -621,7 +626,7 @@
         <div id="ai-search-results" style="padding:12px 14px;font-size:13px;color:var(--text-muted);text-align:center;">কুরআনের যেকোনো শব্দ বা বিষয় লিখে সার্চ করুন!</div>
       </div>
 
-      <!-- 15. FONTS & THEMES -->
+      <!-- 15. FONTS -->
       <div class="screen" id="screen-fonts">
         <div class="top-header"><div class="header-left"><button class="icon-btn" onclick="openScreen('reader')">❮</button><strong>Fonts & Themes</strong></div></div>
         <div id="font-cards-list"></div>
@@ -691,9 +696,11 @@
       <div class="screen" id="screen-profile">
         <div class="top-header"><div class="header-left"><button class="icon-btn" onclick="openScreen('home')">❮</button><strong>Account & Privacy</strong></div><button class="icon-btn" onclick="openPrivacyModal()">🔒</button></div>
         <div style="padding:18px 14px;text-align:center;max-width:480px;margin:0 auto;width:100%;">
-          <div class="avatar-circle" style="width:70px;height:70px;font-size:28px;margin:0 auto 10px;" id="prof-avatar">G</div>
+          <div class="avatar-circle" style="width:72px;height:72px;font-size:28px;margin:0 auto 10px;" id="prof-avatar">G</div>
           <h2 id="prof-name" style="font-size:18px;">Guest User</h2>
+          <div id="prof-author-badge" style="display:none;margin:6px auto;"><span class="author-badge-pill">👑 VERIFIED AUTHOR & OWNER</span></div>
           <p id="prof-email" style="font-size:12.5px;color:var(--emerald);margin:4px 0 14px;">Not signed in with Gmail</p>
+          <button class="btn-gold" id="prof-author-btn" style="display:none;width:100%;justify-content:center;margin-bottom:8px;" onclick="openAuthorPanel()">👑 Open Author Special Panel</button>
           <button class="btn-emerald" style="width:100%;justify-content:center;margin-bottom:8px;" onclick="openLoginModal()">📧 Sign In / Switch Gmail Account</button>
           <button class="btn-outline" style="width:100%;justify-content:center;margin-bottom:14px;" onclick="openPrivacyModal()">🔒 View Privacy Policy & Data Control</button>
           <div style="background:var(--bg-card);border-radius:14px;border:1px solid var(--border);text-align:left;">
@@ -722,9 +729,9 @@
 </div>
 
 <script>
-// Optional: Google OAuth Client ID (যদি অনলাইনে Google Sign-In পপ-আপ চান)
-// Client ID না বসালেও যে কেউ নিজের Gmail ও নাম দিয়ে প্রাইভেটভাবে চালাতে পারবেন!
+// আপনার Author Gmail এখানে সেট করা আছে (প্রয়োজনে আপনার Gmail বসিয়ে দেবেন)
 const CONFIG = {
+  AUTHOR_EMAIL: 'tahsinulislam106@gmail.com',
   GOOGLE_CLIENT_ID: ''
 };
 
@@ -764,6 +771,7 @@ const Auth = {
 let activeEmail = Auth.getActiveEmail();
 let state = Auth.loadState(activeEmail);
 const persist = () => Auth.saveState(activeEmail, state);
+const isAuthor = () => activeEmail && activeEmail.toLowerCase() === CONFIG.AUTHOR_EMAIL.toLowerCase();
 
 let allSurahs=[], currentAyahs=[], wbwCache={}, tafsirCache={}, audioObj=new Audio();
 let activeAyahIdx=-1, isPlaying=false, repeatAyah=false, audioSpeeds=[1,1.25,1.5,0.75], speedIdx=0;
@@ -825,6 +833,10 @@ function syncHomePrefs(){
   document.getElementById('home-streak-top').textContent = state.streak;
   document.getElementById('home-lifetime').textContent = state.totalMinutes + ' min';
   document.getElementById('home-since').textContent = 'Since ' + state.joinDate;
+  const notice = localStorage.getItem('qq_author_notice') || '';
+  const nEl = document.getElementById('author-notice-strip');
+  nEl.style.display = notice ? 'block' : 'none';
+  if(notice) nEl.innerHTML = `📢 <strong>Author Notice:</strong> ${notice}`;
 }
 
 function updateDateHeader(){
@@ -833,19 +845,50 @@ function updateDateHeader(){
   document.getElementById('home-date-str').textContent=`${h} / ${greg}`;
 }
 
+/* AUTHOR SPECIAL PANEL (ONLY FOR AUTHOR GMAIL) */
+function openAuthorPanel(){
+  if(!isAuthor()){ showToast('Access Denied'); return; }
+  const users = Object.values(Auth.getUsers());
+  const curNotice = localStorage.getItem('qq_author_notice') || '';
+  openModal(`
+    <div style="text-align:center;margin-bottom:12px;">
+      <span class="author-badge-pill">👑 AUTHOR SPECIAL STUDIO</span>
+      <h3 style="margin-top:8px;">স্বাগতম, ${CONFIG.AUTHOR_EMAIL}</h3>
+      <p style="font-size:12px;color:var(--text-muted);">এই কন্ট্রোল প্যানেল ও সব স্পেশাল ব্যাজ শুধুমাত্র আপনার Gmail-এর জন্য। বাকি সব ইউজার সাধারণ ভার্সন দেখবে।</p>
+    </div>
+    <label style="font-size:12px;font-weight:700;">📢 হোমপেজ স্পেশাল নোটিশ (সবার হোমে দেখাবে):</label>
+    <input id="author-notice-inp" class="input-box" placeholder="যেমন: জুম্মা মোবারক! নতুন তাফসীর যুক্ত হয়েছে" value="${curNotice}">
+    <div style="display:flex;gap:8px;margin-bottom:14px;">
+      <button class="btn-emerald" onclick="saveAuthorNotice()">Publish Notice</button>
+      <button class="btn-outline" onclick="clearAuthorNotice()">Clear</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:14px;">
+      <button class="btn-gold" style="flex:1;justify-content:center;" onclick="closeModal();openScreen('journey')">🏆 All Special Awards (Unlocked)</button>
+      <button class="btn-outline" onclick="previewNormalUser()">👁️ Normal User View</button>
+    </div>
+    <strong style="font-size:12.5px;">👥 এই ডিভাইসে সাইন-ইন করা ইউজার (${users.length}):</strong>
+    <div style="margin-top:6px;">
+      ${users.map(u=>`<div class="list-row"><div><strong>${u.name}</strong><div style="font-size:11px;color:var(--emerald);">${u.email}</div></div><span>${u.email.toLowerCase()===CONFIG.AUTHOR_EMAIL.toLowerCase()?'👑 Author':'User'}</span></div>`).join('') || '<p style="font-size:12px;color:var(--text-muted);">কোনো ইউজার নেই</p>'}
+    </div>
+  `);
+}
+function saveAuthorNotice(){ localStorage.setItem('qq_author_notice', document.getElementById('author-notice-inp').value.trim()); syncHomePrefs(); closeModal(); showToast('Author Notice Published!'); }
+function clearAuthorNotice(){ localStorage.removeItem('qq_author_notice'); syncHomePrefs(); closeModal(); showToast('Notice Cleared'); }
+function previewNormalUser(){ closeModal(); switchUser('guest'); showToast('সাধারণ ইউজার ভিউ চালু (আবার আপনার Gmail দিয়ে ঢুকতে ডান কোনায় চাপুন)'); }
+
 /* GMAIL LOGIN & PRIVACY POLICY */
 function openLoginModal(){
   const users = Auth.getUsers();
-  const savedList = Object.values(users).map(u=>`<div class="list-row" onclick="switchUser('${u.email}')"><div><strong>${u.name}</strong><div style="font-size:11px;color:var(--emerald);">${u.email}</div></div><span>Use ➔</span></div>`).join('');
+  const savedList = Object.values(users).map(u=>`<div class="list-row" onclick="switchUser('${u.email}')"><div><strong>${u.name} ${u.email.toLowerCase()===CONFIG.AUTHOR_EMAIL.toLowerCase()?'👑':''}</strong><div style="font-size:11px;color:var(--emerald);">${u.email}</div></div><span>Use ➔</span></div>`).join('');
   openModal(`
     <div style="text-align:center;margin-bottom:10px;">
       <div style="font-size:32px;">📧</div>
       <h3>Gmail দিয়ে সাইন ইন করুন</h3>
-      <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">যে কেউ নিজের Gmail দিয়ে আলাদা প্রোফাইল ও বুকমার্ক প্রাইভেটলি সেভ রাখতে পারবেন।</p>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">যেকোনো ইউজার নিজের Gmail দিয়ে প্রাইভেটভাবে চালাতে পারবেন।</p>
     </div>
     ${CONFIG.GOOGLE_CLIENT_ID ? `<div id="g_id_onload" data-client_id="${CONFIG.GOOGLE_CLIENT_ID}" data-callback="handleGoogleCredential"></div><div class="g_id_signin" data-type="standard" style="display:flex;justify-content:center;margin-bottom:10px;"></div>` : ''}
     <label style="font-size:12px;">আপনার নাম:</label>
-    <input id="login-name" class="input-box" placeholder="যেমন: Rahim / Fatima" value="${activeEmail==='guest'?'':(users[activeEmail]?.name||'')}">
+    <input id="login-name" class="input-box" placeholder="যেমন: Tahsin / Rahim" value="${activeEmail==='guest'?'':(users[activeEmail]?.name||'')}">
     <label style="font-size:12px;">আপনার Gmail ঠিকানা:</label>
     <input id="login-email" type="email" class="input-box" placeholder="example@gmail.com" value="${activeEmail==='guest'?'':activeEmail}">
     <label style="display:flex;align-items:center;gap:8px;font-size:11.5px;margin:8px 0;color:var(--text-muted);">
@@ -853,7 +896,7 @@ function openLoginModal(){
     </label>
     <button class="btn-emerald" style="width:100%;justify-content:center;margin-top:6px;" onclick="submitGmailLogin()">Continue with Gmail ➔</button>
     <button class="btn-outline" style="width:100%;justify-content:center;margin-top:8px;" onclick="switchUser('guest');closeModal()">Guest হিসেবে চালান</button>
-    ${savedList ? `<div style="margin-top:12px;"><strong style="font-size:12px;color:var(--text-muted);">আগের সেভ করা অ্যাকাউন্ট:</strong>${savedList}</div>` : ''}
+    ${savedList ? `<div style="margin-top:12px;"><strong style="font-size:12px;color:var(--text-muted);">সেভ করা অ্যাকাউন্ট:</strong>${savedList}</div>` : ''}
   `);
 }
 
@@ -878,7 +921,7 @@ function completeLogin(name, email, photo){
   Auth.saveUsers(users);
   switchUser(email);
   closeModal();
-  showToast('স্বাগতম, ' + name + '!');
+  showToast(email.toLowerCase()===CONFIG.AUTHOR_EMAIL.toLowerCase() ? '👑 স্বাগতম Author!' : 'স্বাগতম, ' + name + '!');
 }
 
 function switchUser(email){
@@ -894,22 +937,33 @@ function logoutAccount(){ persist(); switchUser('guest'); openLoginModal(); }
 function updateProfileUI(){
   const users = Auth.getUsers();
   const u = users[activeEmail];
+  const auth = isAuthor();
   const name = u ? u.name : 'Guest User';
   const c = name.charAt(0).toUpperCase();
-  const setAv = (el) => { el.innerHTML = (u && u.photo) ? `<img src="${u.photo}" alt="U">` : c; };
+  const setAv = (el) => {
+    el.classList.toggle('author-ring', auth);
+    el.innerHTML = (u && u.photo) ? `<img src="${u.photo}" alt="U">` : (auth ? '👑' : c);
+  };
   setAv(document.getElementById('home-avatar-letter'));
   setAv(document.getElementById('prof-avatar'));
   document.getElementById('home-user-short').textContent = u ? name.split(' ')[0] : 'Sign In';
   document.getElementById('prof-name').textContent = name;
   document.getElementById('prof-email').textContent = u ? u.email : 'Guest Mode (Sign in with Gmail)';
+
+  // Show special Author elements ONLY for Author Gmail; hide for everyone else
+  document.getElementById('home-author-pill').style.display = auth ? 'inline-block' : 'none';
+  document.getElementById('author-special-card').style.display = auth ? 'flex' : 'none';
+  document.getElementById('side-author-btn').style.display = auth ? 'flex' : 'none';
+  document.getElementById('prof-author-badge').style.display = auth ? 'block' : 'none';
+  document.getElementById('prof-author-btn').style.display = auth ? 'flex' : 'none';
 }
 
 function openPrivacyModal(){
   openModal(`
     <strong style="font-size:16px;color:var(--emerald);">🔒 গোপনীয়তা নীতি (Privacy Policy)</strong>
     <div style="font-size:12.5px;line-height:1.7;margin-top:10px;color:var(--text-main);">
-      <p><strong>১. ব্যক্তিগত তথ্যের নিরাপত্তা:</strong> আপনার Gmail, নাম, বুকমার্ক, নোট, হিফজ ও প্ল্যানারের তথ্য সম্পূর্ণ প্রাইভেটভাবে আপনার নিজস্ব অ্যাকাউন্টে সংরক্ষিত থাকে।</p>
-      <p><strong>২. কোনো বিজ্ঞাপন বা ট্র্যাকিং নেই:</strong> এই অ্যাপে কোনো থার্ড-পার্টি বিজ্ঞাপন বা ডেটা বিক্রি করা হয় না।</p>
+      <p><strong>১. ব্যক্তিগত তথ্যের নিরাপত্তা:</strong> প্রতিটি ইউজারের Gmail, বুকমার্ক, নোট, হিফজ ও প্ল্যানারের তথ্য সম্পূর্ণ আলাদা ও প্রাইভেটভাবে সংরক্ষিত থাকে।</p>
+      <p><strong>২. কোনো বিজ্ঞাপন বা ট্র্যাকিং নেই:</strong> এই অ্যাপে কোনো থার্ড-পার্টি বিজ্ঞাপন বা ব্যক্তিগত ডেটা বিক্রি করা হয় না।</p>
       <p><strong>৩. মাইক্রোফোন ও লোকেশন:</strong> মাইক্রোফোন শুধুমাত্র Hifz রেকর্ডিং/ভয়েস সার্চের সময় এবং লোকেশন শুধুমাত্র নামাজের সময় ও কিবলার জন্য ব্যবহৃত হয়।</p>
       <p><strong>৪. ডেটা নিয়ন্ত্রণ:</strong> আপনি যেকোনো সময় আপনার ব্যাকআপ ডাউনলোড বা সম্পূর্ণ ডেটা ডিলিট করতে পারবেন।</p>
     </div>
@@ -962,7 +1016,7 @@ function toggle3DBookOpen(){ const bk=document.getElementById('quran-book-3d'); 
 function flip3DPage(dir){ if(!bookOpened)toggle3DBookOpen(); const total=Math.max(1,Math.ceil(currentAyahs.length/4)); page3D=Math.max(0,Math.min(total-1,page3D+dir)); const sh=document.getElementById('flip-sheet'); sh.classList.remove('flipping'); void sh.offsetWidth; sh.classList.add('flipping'); setTimeout(()=>sh.classList.remove('flipping'),650); render3DBookContent(); }
 function render3DBookContent(){ const sl=currentAyahs.slice(page3D*4,page3D*4+4); document.getElementById('book3d-arabic').innerHTML=sl.map(a=>`${a.ar} ﴿${a.numberInSurah}﴾`).join(' '); document.getElementById('book3d-meaning').textContent=sl.map(a=>`(${a.numberInSurah}) ${state.transLang==='en'?a.en:a.bn}`).join(' '); document.getElementById('book3d-page-num').textContent=`Page ${page3D+1}`; }
 
-/* QURAN INDEX & API + REAL WORD-BY-WORD + TAFSIR */
+/* QURAN INDEX & API */
 async function fetchSurahList(){
   try{ allSurahs=(await(await fetch('https://api.alquran.cloud/v1/surah')).json()).data; }
   catch{ allSurahs=[{number:1,name:"سُورَةُ الْفَاتِحَةِ",englishName:"Al-Fatihah",numberOfAyahs:7,revelationType:"Meccan"},{number:2,name:"سُورَةُ البَقَرَةِ",englishName:"Al-Baqarah",numberOfAyahs:286,revelationType:"Medinan"},{number:18,name:"سُورَةُ الكَهْفِ",englishName:"Al-Kahf",numberOfAyahs:110,revelationType:"Meccan"},{number:36,name:"سُورَةُ يسٓ",englishName:"Ya-Sin",numberOfAyahs:83,revelationType:"Meccan"},{number:55,name:"سُورَةُ الرَّحْمَٰن",englishName:"Ar-Rahman",numberOfAyahs:78,revelationType:"Medinan"},{number:67,name:"سُورَةُ المُلْكِ",englishName:"Al-Mulk",numberOfAyahs:30,revelationType:"Meccan"}]; }
@@ -1148,13 +1202,11 @@ function saveAyahNote(key){
   if(v) state.notes[key]=v; else delete state.notes[key];
   persist(); renderMushaf(); showToast('নোট সেভ হয়েছে 📝');
 }
-
 function addToCollection(key){
   if(!state.collections.length) state.collections=[{name:'প্রিয় আয়াত',items:[]}];
   if(!state.collections[0].items.includes(key)) state.collections[0].items.push(key);
   persist(); showToast('সংকলনে যোগ হয়েছে!');
 }
-
 function togglePinAyah(ayahNum){
   const idx = state.bookmarks.findIndex(b=>b.surah===state.surah && b.ayah===ayahNum);
   if(idx>=0){ state.bookmarks.splice(idx,1); showToast('বুকমার্ক সরানো হয়েছে'); }
@@ -1299,31 +1351,32 @@ async function openTopicAyahs(ti,si){
   box.innerHTML = `<button class="btn-outline" style="margin-bottom:10px;" onclick="openTopicSubs(${ti})">❮ ফিরে যান</button><h3 style="margin-bottom:10px;">${sub.title}</h3>` + html;
 }
 
-/* JOURNEY & REWARDS */
+/* JOURNEY & REWARDS (Author gets ALL unlocked; normal users unlock normally) */
 function switchJourneyTab(t,el){
   el.parentElement.querySelectorAll('.seg-btn').forEach(b=>b.classList.remove('active')); el.classList.add('active');
   renderJourney(t);
 }
 function renderJourney(tab='journey'){
   const box = document.getElementById('journey-body');
+  const auth = isAuthor();
   if(tab==='journey'){
     const today = new Date().toDateString();
     const checked = state.lastCheckIn === today;
     const ms = [
-      {t:'Daily Streak',cur:state.missions.streak,max:1},
-      {t:'Spend 10 min in Quran App',cur:state.missions.mins,max:10},
-      {t:'Daily Ayah Sharing',cur:state.missions.share,max:1},
-      {t:'Daily Memorizing - 3 Aya',cur:state.missions.mem,max:3},
-      {t:'Add New Bookmark',cur:state.missions.bm,max:1},
-      {t:'Try Tasbeeh Feature',cur:state.missions.tasbeeh,max:1},
-      {t:'Try a New Theme',cur:state.missions.theme,max:1},
-      {t:'Share your first E-Card',cur:state.missions.ecard,max:1}
+      {t:'Daily Streak',cur:auth?1:state.missions.streak,max:1},
+      {t:'Spend 10 min in Quran App',cur:auth?10:state.missions.mins,max:10},
+      {t:'Daily Ayah Sharing',cur:auth?1:state.missions.share,max:1},
+      {t:'Daily Memorizing - 3 Aya',cur:auth?3:state.missions.mem,max:3},
+      {t:'Add New Bookmark',cur:auth?1:state.missions.bm,max:1},
+      {t:'Try Tasbeeh Feature',cur:auth?1:state.missions.tasbeeh,max:1},
+      {t:'Try a New Theme',cur:auth?1:state.missions.theme,max:1},
+      {t:'Share your first E-Card',cur:auth?1:state.missions.ecard,max:1}
     ];
     box.innerHTML = `
       <div class="mission-card">
-        <strong style="color:var(--emerald);">Start your journey today!</strong>
+        <strong style="color:var(--emerald);">${auth?'👑 Author Special Journey':'Start your journey today!'}</strong>
         <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">প্রতিদিন Check In করে আপনার কুরআন পড়ার স্ট্রিক বজায় রাখুন।</p>
-        <div class="checkin-track">${[1,2,3,4,5,6,7,8,9,10].map(d=>`<div class="checkin-day ${state.streak>=d?'done':''}">${String(d).padStart(2,'0')}</div>`).join('')}</div>
+        <div class="checkin-track">${[1,2,3,4,5,6,7,8,9,10].map(d=>`<div class="checkin-day ${(auth||state.streak>=d)?'done':''}">${String(d).padStart(2,'0')}</div>`).join('')}</div>
         <button class="btn-emerald" style="width:100%;justify-content:center;" onclick="doDailyCheckIn()">${checked?'✓ Checked In Today':'Check In'}</button>
         <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:12.5px;"><span>🔥 Longest Streak</span><strong>${state.longestStreak} days</strong></div>
       </div>
@@ -1332,16 +1385,17 @@ function renderJourney(tab='journey'){
     `;
   } else {
     const badges = [
-      {id:'s3',icon:'🕌',t:'3 Days Streak',ok:state.streak>=3},
-      {id:'s10',icon:'🔟',t:'10 Days Streak',ok:state.streak>=10},
-      {id:'s30',icon:'📆',t:'30 Days Streak',ok:state.streak>=30},
-      {id:'kahf',icon:'💚',t:'Surah Al-Kahf Mem',ok:!!state.hifzMem['18:1']},
-      {id:'mulk',icon:'💚',t:'Surah Al-Mulk Mem',ok:!!state.hifzMem['67:1']},
-      {id:'tahajjud',icon:'🌙',t:'First Tahajjud Alarm',ok:state.tahajjud},
-      {id:'ecard',icon:'💌',t:'Shared E-Card',ok:state.missions.ecard>=1},
-      {id:'pro',icon:'👑',t:'All Features Unlocked',ok:true}
+      ...(auth ? [{id:'author',icon:'👑',t:'App Author & Creator',ok:true}] : []),
+      {id:'s3',icon:'🕌',t:'3 Days Streak',ok:auth||state.streak>=3},
+      {id:'s10',icon:'🔟',t:'10 Days Streak',ok:auth||state.streak>=10},
+      {id:'s30',icon:'📆',t:'30 Days Streak',ok:auth||state.streak>=30},
+      {id:'kahf',icon:'💚',t:'Surah Al-Kahf Mem',ok:auth||!!state.hifzMem['18:1']},
+      {id:'mulk',icon:'💚',t:'Surah Al-Mulk Mem',ok:auth||!!state.hifzMem['67:1']},
+      {id:'tahajjud',icon:'🌙',t:'First Tahajjud Alarm',ok:auth||state.tahajjud},
+      {id:'ecard',icon:'💌',t:'Shared E-Card',ok:auth||state.missions.ecard>=1},
+      {id:'pro',icon:'⭐',t:'All Features Active',ok:true}
     ];
-    box.innerHTML = `<h4 style="margin-bottom:8px;">Claimed & Milestone Awards</h4><div class="badges-grid">${badges.map(b=>`<div class="badge-tile ${b.ok?'':'locked'}"><div style="font-size:28px;margin-bottom:6px;">${b.icon}</div><strong>${b.t}</strong><div style="font-size:10px;color:var(--emerald);margin-top:3px;">${b.ok?'Unlocked ✓':'Locked'}</div></div>`).join('')}</div>`;
+    box.innerHTML = `<h4 style="margin-bottom:8px;">${auth?'👑 Author Special Unlocked Awards':'Claimed & Milestone Awards'}</h4><div class="badges-grid">${badges.map(b=>`<div class="badge-tile ${b.ok?'':'locked'}"><div style="font-size:28px;margin-bottom:6px;">${b.icon}</div><strong>${b.t}</strong><div style="font-size:10px;color:var(--emerald);margin-top:3px;">${b.ok?'Unlocked ✓':'Locked'}</div></div>`).join('')}</div>`;
   }
 }
 function doDailyCheckIn(){
